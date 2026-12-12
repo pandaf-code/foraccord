@@ -5,7 +5,7 @@ Tout ce qu'il faut pour reprendre le projet, avec Claude Code ou dans une nouvel
 | Fichier | Contenu |
 |---|---|
 | `CLAUDE.md` | Les consignes de travail pour Claude (lu automatiquement par Claude Code) |
-| `index.html` | FOR ACCORD Film Score, V 2.59 - 12/12/2026 |
+| `index.html` | FOR ACCORD Film Score, V 3.0 - 12/12/2026 |
 | `spotting.html` | FOR ACCORD Spotting |
 | `api/spot.php` | Enregistrement en ligne de Spotting |
 | `confidentialite.html` | Page de confidentialité |

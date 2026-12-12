@@ -5,6 +5,34 @@
 - Les deux modules partagent polices, couleurs, boutons, pop-overs, interrupteurs. Une maquette d'en-tête commun minimal a été dessinée (canvas « Homogénéisation » sur claude.ai), non implémentée.
 
 ## Couleurs
+
+### Socle commun (Film Score V 3.0 et Spotting, 12/12/2026)
+Les deux fichiers commencent par **le même bloc de variables**, recopié à l'identique (commentaire « Socle commun FOR ACCORD »). Toute modification du socle se fait **dans les deux fichiers**. Aucune couleur écrite en dur dans le CSS : toujours passer par une variable (seules exceptions : blanc des boutons ronds d'interrupteur, texte des cues sur couleur de thème, masque de fondu `#000` de la bande d'écoute).
+
+| Variable | Rôle | Clair | Sombre |
+|---|---|---|---|
+| `--bg` | fond de page | `#E9EDF1` | `#0F141B` |
+| `--surface` | fond des blocs | `#FFFFFF` | `#171F29` |
+| `--surface-2` | fond secondaire | `#F3F5F8` | `#1E2833` |
+| `--ink` | texte | `#17202B` | `#E5E9EF` |
+| `--muted` | texte discret | `#5B6777` | `#94A1B1` |
+| `--line` | traits, bordures | `#D2D9E2` | `#2B3644` |
+| `--accent` | bleu des widgets | `#1580B4` | `#4DB6E6` |
+| `--accent-soft` | bleu clair de sélection | `#DCEFF8` | `#143244` |
+| `--on-accent` | texte sur le bleu | `#FFFFFF` | `#05131B` |
+| `--danger` | alerte, suppression, erreur | `#B0412B` | `#EC8064` |
+| `--ok` | enregistré, validé | `#679127` | `#94BE5E` |
+| `--warn` | modifié, en attente | `#E68408` | `#F0A447` |
+| `--shade-1` | ombre légère (onglets, pastilles, élément déplacé) | `rgba(10,16,24,.14)` | idem |
+| `--shade-2` | ombre des pop-overs, fenêtres, messages, boutons ronds | `rgba(10,16,24,.25)` | idem |
+| `--veil` | voile derrière une fenêtre | `rgba(10,16,24,.45)` | idem |
+| `--video` | fond de la vidéo | `#0B0F14` | idem |
+| `--veil-video` | étiquette posée sur la vidéo | `rgba(0,0,0,.62)` | idem |
+| `--on-video` / `--on-video-muted` | texte sur la vidéo | `#FFFFFF` / `#94A1B1` | idem |
+
+Propres à Film Score : fonctions harmoniques `--fn-*`, clavier `--key-*`, lignes de gamme `--row-*`, pistes `--tr1…5`, mini-claviers `--mk-*` (voir `02-film-score.md`). `--fn-d` (dominante) a les mêmes valeurs que `--danger` mais ne sert qu'à l'harmonie.
+
+### Autres règles
 - **Bleu d'accent** `var(--accent)` = « le bleu des widgets » : curseurs (`input[type=range]{accent-color:var(--accent)}`), sélections, ligne active, commentaires et repères de Spotting. Quand l'utilisateur dit « mets le même bleu que le reste », c'est celui-là.
 - **Palette de 12 couleurs** (thèmes Spotting, sections Film Score) :
 
@@ -21,7 +49,7 @@
   Une feuille « Palette FOR ACCORD – couleurs Film Score » (artifact claude.ai) récapitule anciennes / nouvelles couleurs.
 - Élément sans couleur (cue sans thème) : gris très clair `#DCE1E7`.
 - Texte sur fond coloré : noir ou blanc selon la luminance (`inkOn`).
-- Mode sombre dans Film Score (clair / sombre / auto) : prévoir les deux à chaque nouvelle couleur.
+- Mode sombre (clair / sombre / auto) : prévoir les deux valeurs à chaque nouvelle variable.
 
 ## Composants
 - **Interrupteur cadenas** (`LOCK_SVG` de Film Score) pour les on/off importants (verrou tempo, verrou mesure, repère, verrouillage d'un commentaire).

@@ -54,6 +54,9 @@ Décisions de l'utilisateur :
 - Réinitialisation de l'espace de travail cloud de Claude : la source lisible et les scripts de build ont été perdus ; reprise depuis le dernier `index.html` exporté (même code, accents échappés). Leçon : **garder une copie de référence hors de l'espace de Claude** (aperçus publiés, ce dossier, Projet claude.ai).
 - Décision : **rester sur claude.ai avec les aperçus**, publier soi-même ; GitHub écarté. Création de ce dossier et de `CLAUDE.md` pour pouvoir passer sur Claude Code sans rien perdre.
 
+- **Passage sur Claude Code** (session cloud), dossier versionné localement avec git ; GitHub toujours écarté.
+- Film Score **V 3.0** (version majeure décidée par l'utilisateur) : **rationalisation des couleurs**. Socle de variables identique dans Film Score et Spotting (bleu clair de sélection unifié sur `#DCEFF8` / `#143244`, `--danger`, `--ok`, `--warn`, 4 niveaux d'ombre/voile au lieu de 11), plus aucune couleur écrite en dur, mini-claviers et clavier du piano roll avec une vraie version sombre. Spotting en sombre : texte des boutons bleus en foncé, comme Film Score.
+
 ## Ce qui a été essayé puis abandonné (pour ne pas le reproposer)
 - Graphie « for. ».
 - Icône bulle pour les commentaires sur la timeline (retour aux ronds).

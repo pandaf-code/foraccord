@@ -40,7 +40,7 @@
 4. **Version de Film Score** dans le pied de page : `V x.y - jj/mm/aaaa`.
    - Incrémenter la version mineure **à chaque modification livrée** (V 2.59 → V 2.60), avec la date du jour.
    - Ne **jamais** changer la version majeure sans le demander à l'utilisateur.
-   - Dernière version : **V 2.59 - 12/12/2026**.
+   - Dernière version : **V 3.0 - 12/12/2026** (passage en V 3 décidé par l'utilisateur).
 5. **Sauvegarde avant modification** : avant un changement important, copier le fichier (ex. `bak/bak_v259.html`) ou s'appuyer sur git si le dossier est versionné.
 6. **Tester avant de livrer** : ouvrir la page (Playwright, ou le panneau d'aperçu), vérifier qu'il n'y a aucune erreur JavaScript et que la fonction marche. Dire clairement ce qui n'a pas pu être vérifié (YouTube, serveur PHP, son…).
 7. **Ne pas casser les données existantes** : les projets enregistrés (localStorage, fichiers `.accords.json`, JSON Spotting, projets en ligne) doivent toujours se rouvrir. Toute évolution du format passe par une fonction de normalisation/migration (`norm` dans Spotting, `load` dans Film Score).

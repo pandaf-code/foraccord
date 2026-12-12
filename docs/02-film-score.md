@@ -113,3 +113,15 @@ L'interface en ligne n'apparaît que si `api.php?action=me` répond : dans un ap
 (Intro et Thème ont été inversés à la demande de l'utilisateur.)
 
 Couleurs des pistes `--tr1…5` — clair : `#E68408 #679127 #CE679E #74B5AE #6646A1` ; sombre : `#F0A447 #94BE5E #E08FBB #96CBC5 #9A82CC`.
+
+Mini-claviers (gamme, transitions, piano roll) — variables `--mk-*` depuis la V 3.0, avec une version sombre :
+
+| Variable | Rôle | Clair | Sombre |
+|---|---|---|---|
+| `--mk-edge` | séparation des touches | `#C6CDD6` | `#A3AEBB` |
+| `--mk-label` / `--mk-label-b` | nom de note sur touche blanche / noire | `#4A5563` / `#E5EEF4` | `#3A4552` / `#C3CDD8` |
+| `--mk-in` / `--mk-in-b` | note de l'accord | `#DCEFF8` / `#1F5F80` | `#B3D9EC` / `#2A7AA3` |
+| `--mk-ton` / `--mk-ton-b` | tonique | `#9FD3EE` / `#1580B4` | `#7FC4E6` / `#3B9FD0` |
+| `--mk-gain` / `--mk-gain-ton` / `--mk-gain-b` | note ajoutée | `#DDF1E4` / `#9FD9B5` / `#2F7F55` | `#BFE3CC` / `#86CBA0` / `#3F9A69` |
+| `--mk-lost` / `--mk-lost-ton` / `--mk-lost-b` | note perdue | `#F3E6D2` / `#E6C99F` / `#8A6D3B` | `#E5D3B5` / `#D3B07E` / `#A3804A` |
+| `--mk-down` | touche enfoncée | `#4DB6E6` | `#5EC3F0` |
