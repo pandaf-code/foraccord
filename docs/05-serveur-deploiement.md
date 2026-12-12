@@ -18,7 +18,7 @@
 ```
 
 ## Déploiement
-- **Automatique depuis le 12/12/2026** : chaque envoi sur la branche `main` de GitHub déclenche le workflow `.github/workflows/deploiement-ovh.yml`, qui copie par FTP sur `/www/foraccord/` les fichiers du site qui ont changé (index.html, spotting.html, confidentialite.html, api/spot.php). Lancement manuel possible : GitHub > Actions > « Deploiement OVH » > Run workflow.
+- **Automatique depuis le 12/12/2026** : chaque envoi sur la branche `main` de GitHub déclenche le workflow `.github/workflows/deploiement-ovh.yml`, qui copie par FTP sur `/www/lpplus/foraccord/` (utilisateur FTP dédié dont la racine est `/www/lpplus/`, d'où `server-dir: foraccord/`) les fichiers du site qui ont changé (index.html, spotting.html, confidentialite.html, api/spot.php). Lancement manuel possible : GitHub > Actions > « Deploiement OVH » > Run workflow.
 - Identifiants lus dans les secrets GitHub `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, saisis par l'utilisateur lui-même. Jamais dans le code.
 - Le workflow ne touche jamais `api/api.php`, `api/config.php` ni `api/spots/` (exclus). Il garde sur le serveur un fichier `.ftp-deploy-sync-state.json` pour savoir ce qui a déjà été envoyé : ne pas le supprimer (sinon tout est renvoyé au passage suivant, sans autre conséquence).
 - Conséquence : **fusionner dans `main` = mettre en ligne**. Les essais se font sur une branche à part.

@@ -40,7 +40,9 @@ jobs:
           protocol: ftp
           port: 21
           # Dossier du site sur le serveur (https://lpplus.fr/foraccord/)
-          server-dir: /www/foraccord/
+          # Chemin relatif au dossier de connexion de l'utilisateur FTP dedie
+          # (/www/lpplus/ chez OVH), soit /www/lpplus/foraccord/ sur le serveur
+          server-dir: foraccord/
           # Tout ce qui n'est pas le site lui-meme reste sur GitHub
           exclude: |
             **/.git*
