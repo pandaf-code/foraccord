@@ -21,7 +21,8 @@
   --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --f-mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   /* Film Score */
-  --fn-t:#A8690F; --fn-sd:#2F7F55; --fn-d:#B0412B; --fn-c:#7647A6;
+  /* fonctions harmoniques = couleurs du socle et des pistes (meme famille) */
+  --fn-t:var(--warn); --fn-sd:var(--ok); --fn-d:var(--danger); --fn-c:var(--tr5);
   --key-white:#FBFCFD; --key-black:#202833; --row-in:#FFFFFF; --row-ton:#E3F2FA; --row-out:#E8ECF1;
   --tr1:#E68408; --tr2:#679127; --tr3:#CE679E; --tr4:#74B5AE; --tr5:#6646A1;
   --mk-edge:#C6CDD6; --mk-label:#4A5563; --mk-label-b:#E5EEF4; --mk-down:#4DB6E6;
@@ -34,7 +35,6 @@
   --bg:#0F141B; --surface:#171F29; --surface-2:#1E2833; --ink:#E5E9EF; --muted:#94A1B1; --line:#2B3644;
   --accent:#4DB6E6; --accent-soft:#143244; --on-accent:#05131B;
   --danger:#EC8064; --ok:#94BE5E; --warn:#F0A447;
-  --fn-t:#E2A94A; --fn-sd:#6FC394; --fn-d:#EC8064; --fn-c:#B993E6;
   --key-white:#DCE2EA; --key-black:#0B0F14; --row-in:#222D39; --row-ton:#173041; --row-out:#18212B;
   --tr1:#F0A447; --tr2:#94BE5E; --tr3:#E08FBB; --tr4:#96CBC5; --tr5:#9A82CC;
   --mk-edge:#A3AEBB; --mk-label:#3A4552; --mk-label-b:#C3CDD8; --mk-down:#5EC3F0;
@@ -47,7 +47,6 @@
   --bg:#0F141B; --surface:#171F29; --surface-2:#1E2833; --ink:#E5E9EF; --muted:#94A1B1; --line:#2B3644;
   --accent:#4DB6E6; --accent-soft:#143244; --on-accent:#05131B;
   --danger:#EC8064; --ok:#94BE5E; --warn:#F0A447;
-  --fn-t:#E2A94A; --fn-sd:#6FC394; --fn-d:#EC8064; --fn-c:#B993E6;
   --key-white:#DCE2EA; --key-black:#0B0F14; --row-in:#222D39; --row-ton:#173041; --row-out:#18212B;
   --tr1:#F0A447; --tr2:#94BE5E; --tr3:#E08FBB; --tr4:#96CBC5; --tr5:#9A82CC;
   --mk-edge:#A3AEBB; --mk-label:#3A4552; --mk-label-b:#C3CDD8; --mk-down:#5EC3F0;
@@ -81,7 +80,7 @@ button{cursor:pointer}
 .acct-note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
 .acct-note:empty,.acct-err:empty{display:none}
 .acct-err{margin:0;font-size:13px;color:var(--danger)}
-.acct-err.ok{color:var(--fn-sd)}
+.acct-err.ok{color:var(--ok)}
 .acct-acts{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .acct-link{border:0;background:none;padding:0;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .danger-link{color:var(--danger)}
@@ -332,7 +331,7 @@ body.is-playing .lane-chord.sel:not(.now){background:var(--surface-2)}
 .dl-what{margin:0;font-size:13px;color:var(--muted)}
 .dl-bar{height:10px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
 .dl-bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
-.dl-bar.done span{background:var(--fn-sd)}
+.dl-bar.done span{background:var(--ok)}
 .dl-info{margin:0;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 .dl-acts{display:flex;justify-content:flex-end;gap:8px}
 .gear-btn{margin-left:4px}
@@ -1095,7 +1094,7 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
     <p class="hint" id="dlNote" hidden>Les boutons d&#x2019;export n&#x2019;apparaissent pas ici : le t&#xE9;l&#xE9;chargement n&#x2019;est pas disponible dans cette vue.</p>
   </section>
 
-  <footer class="app-ver" id="appVer">V 3.0 - 12/12/2026</footer>
+  <footer class="app-ver" id="appVer">V 3.01 - 12/12/2026</footer>
 </div>
 
 <div class="toast" id="status" role="status" aria-live="polite"></div>
