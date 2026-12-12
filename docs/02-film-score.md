@@ -108,7 +108,7 @@ L'interface en ligne n'apparaît que si `api.php?action=me` répond : dans un ap
 | Interlude | `#74B5AE` |
 | Break | `#815C3D` |
 | Outro | `#2E3238` |
-| Thème | `#6EA3DC` |
+| Thème | `#1580B4` (bleu d'accent clair, depuis la V 3.04 ; avant : bleu ciel `#6EA3DC` de la palette) |
 
 (Intro et Thème ont été inversés à la demande de l'utilisateur.)
 

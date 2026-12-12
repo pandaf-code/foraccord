@@ -1085,7 +1085,7 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
     <p class="hint" id="dlNote" hidden>Les boutons d&#x2019;export n&#x2019;apparaissent pas ici : le t&#xE9;l&#xE9;chargement n&#x2019;est pas disponible dans cette vue.</p>
   </section>
 
-  <footer class="app-ver" id="appVer">V 3.03 - 12/12/2026</footer>
+  <footer class="app-ver" id="appVer">V 3.04 - 12/12/2026</footer>
 </div>
 
 <div class="toast" id="status" role="status" aria-live="polite"></div>
@@ -4263,7 +4263,7 @@ const DEMO_PROJECT={"format":"for-accord","version":1,"app":"FOR ACCORD","saved"
 function loadDemo(){openProject(JSON.parse(JSON.stringify(DEMO_PROJECT)),'D\u00E9mo');}
 /* ---------- Sections : le morceau = une suite de blocs ; chaque section garde accords, piano roll, tonalit\u00E9, style et son ---------- */
 const SECTION_KEYS=['key','mode','prog','roll','tracks','curTrack','style','tempo','meter','rollBars','drum','drumBrk','drumCrash','drumGain',...SOUND_KEYS];
-const SEC_KINDS=[['intro','Intro','#A11B12'],['couplet','Couplet','#4D759E'],['prerefrain','Pr\u00E9-refrain','#679127'],['refrain','Refrain','#E68408'],['pont','Pont','#6646A1'],['solo','Solo','#CE679E'],['interlude','Interlude','#74B5AE'],['break','Break','#815C3D'],['outro','Outro','#2E3238'],['theme','Th\u00E8me','#6EA3DC']];
+const SEC_KINDS=[['intro','Intro','#A11B12'],['couplet','Couplet','#4D759E'],['prerefrain','Pr\u00E9-refrain','#679127'],['refrain','Refrain','#E68408'],['pont','Pont','#6646A1'],['solo','Solo','#CE679E'],['interlude','Interlude','#74B5AE'],['break','Break','#815C3D'],['outro','Outro','#2E3238'],['theme','Th\u00E8me','#1580B4']];
 const kindOf=k=>SEC_KINDS.find(x=>x[0]===k)||SEC_KINDS[SEC_KINDS.length-1];
 const secOf=id=>(S.sections||[]).find(x=>x.id===id);
 const secSnap=()=>JSON.parse(JSON.stringify(Object.fromEntries(SECTION_KEYS.map(k=>[k,S[k]]))));

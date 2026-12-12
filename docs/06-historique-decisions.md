@@ -60,6 +60,7 @@ Décisions de l'utilisateur :
 
 - Film Score **V 3.02** et Spotting : ménage. Retrait du code mort (ancien export MIDI d'une seule section, ancien export WAV, fonction d'annulation vide, styles d'éléments disparus ; dans Spotting : ancien interrupteur, anciennes lignes de scène, étiquettes Scènes/Cues de la timeline, deux fonctions jamais appelées), retrait de vérifications de prudence inutiles, thème sombre écrit une seule fois par fichier. Aucun changement visible (captures avant / après identiques).
 - Film Score **V 3.03** : tonique en bleu d'accent ; l'ampoule (notes des accords allumées) a sa propre couleur, jaune `#ECD432`, au lieu de reprendre la couleur de la tonique (orange).
+- Film Score **V 3.04** : la section **Thème** prend le bleu d'accent `#1580B4` (le bleu de la sélection dans le piano roll) au lieu du bleu ciel `#6EA3DC`. Couleur fixe, la même en clair et en sombre, comme les autres sections.
 - **GitHub adopté** finalement : dépôt privé `pandaf-code/foraccord`, créé par l'utilisateur ; tout l'historique depuis la V 2.59 y est envoyé, puis un envoi après chaque modification.
 
 ## Ce qui a été essayé puis abandonné (pour ne pas le reproposer)
