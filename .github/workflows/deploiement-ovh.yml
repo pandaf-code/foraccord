@@ -1,0 +1,55 @@
+# Deploiement automatique de FOR ACCORD sur l'hebergement OVH (FTP)
+#
+# A chaque envoi sur la branche main, GitHub copie sur le serveur
+# uniquement les fichiers du site qui ont change depuis le dernier envoi.
+# On peut aussi le lancer a la main : onglet Actions > "Deploiement OVH" > Run workflow.
+#
+# Les identifiants ne sont JAMAIS ecrits ici : ils sont lus dans les
+# secrets du depot (Settings > Secrets and variables > Actions) :
+#   FTP_SERVER    ex. ftp.clusterXXX.hosting.ovh.net
+#   FTP_USERNAME  identifiant FTP OVH
+#   FTP_PASSWORD  mot de passe FTP OVH
+#
+# Fichiers presents seulement sur le serveur (jamais touches par ce deploiement) :
+#   api/api.php, api/config.php, api/spots/
+
+name: Deploiement OVH
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploiement-ovh
+  cancel-in-progress: false
+
+jobs:
+  deploiement:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer les fichiers du depot
+        uses: actions/checkout@v4
+
+      - name: Envoyer le site sur OVH par FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          # Dossier du site sur le serveur (https://lpplus.fr/foraccord/)
+          server-dir: /www/foraccord/
+          # Tout ce qui n'est pas le site lui-meme reste sur GitHub
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            docs/**
+            bak/**
+            CLAUDE.md
+            LISEZMOI.md
+            api/api.php
+            api/config.php
+            api/spots/**
