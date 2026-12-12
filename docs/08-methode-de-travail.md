@@ -2,13 +2,14 @@
 
 ## Le cycle d'une modification
 1. **Comprendre la demande.** Souvent dictée : relire avec indulgence (« queue » = cue). Si un point est ambigu, poser **une** question courte. Pour un gros sujet, proposer d'abord une mise en œuvre et attendre « OK ».
-2. **Sauvegarder** le fichier avant de le modifier.
+2. **Sauvegarder** : partir de la dernière version du dépôt GitHub `pandaf-code/foraccord`.
 3. **Modifier** en respectant les conventions (`04-conventions-design.md`), en ASCII pur.
 4. **Incrémenter la version** de Film Score (pied de page, date du jour).
 5. **Tester** : chargement sans erreur JavaScript, la fonction elle-même, un cas limite ; capture d'écran si c'est visuel.
 6. **Montrer** : mettre à jour l'aperçu (artifact « FOR ACCORD » pour Film Score, « FOR ACCORD Spotting » pour Spotting, ou panneau d'aperçu dans Claude Code).
 7. **Rendre compte en français** : ce qui change pour lui, comment s'en servir, ce qui n'a pas pu être vérifié. Court.
-8. **Livrer le fichier** : Spotting après chaque changement ; Film Score seulement sur demande.
+8. **Envoyer sur GitHub** (commit + push sur `main`) après chaque modification livrée.
+9. **Livrer le fichier** : Spotting après chaque changement ; Film Score seulement sur demande.
 
 ## Les retours de l'utilisateur
 - Il laisse des **commentaires épinglés** sur l'aperçu : chacun vise un élément précis ; les traiter tous, à la lettre.

@@ -41,7 +41,7 @@
    - Incrémenter la version mineure **à chaque modification livrée** (V 2.59 → V 2.60), avec la date du jour.
    - Ne **jamais** changer la version majeure sans le demander à l'utilisateur.
    - Dernière version : **V 3.01 - 12/12/2026** (passage en V 3 décidé par l'utilisateur ; ensuite +0.01 : V 3.02…).
-5. **Sauvegarde avant modification** : avant un changement important, copier le fichier (ex. `bak/bak_v259.html`) ou s'appuyer sur git si le dossier est versionné.
+5. **Sauvegarde et GitHub** : le projet est sur GitHub, dépôt privé `pandaf-code/foraccord` (branche `main`), depuis le 12/12/2026. Après **chaque modification livrée**, faire un commit (message en français, avec la version) et l'envoyer sur GitHub : l'espace de travail cloud peut être effacé à tout moment. L'historique git remplace les copies `bak/` (dossier ignoré par git). Ne jamais envoyer `api/config.php` ni `api/spots/` (exclus par `.gitignore`).
 6. **Tester avant de livrer** : ouvrir la page (Playwright, ou le panneau d'aperçu), vérifier qu'il n'y a aucune erreur JavaScript et que la fonction marche. Dire clairement ce qui n'a pas pu être vérifié (YouTube, serveur PHP, son…).
 7. **Ne pas casser les données existantes** : les projets enregistrés (localStorage, fichiers `.accords.json`, JSON Spotting, projets en ligne) doivent toujours se rouvrir. Toute évolution du format passe par une fonction de normalisation/migration (`norm` dans Spotting, `load` dans Film Score).
 8. **Faire exactement ce qui est demandé.** Quand une remarque est ambiguë, poser une question courte plutôt que d'interpréter (exemple vécu : « le clic sur toggle repère active le cadenas » était une demande, pas un rapport de bug).

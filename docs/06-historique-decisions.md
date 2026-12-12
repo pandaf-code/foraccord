@@ -58,6 +58,8 @@ Décisions de l'utilisateur :
 - Film Score **V 3.0** (version majeure décidée par l'utilisateur) : **rationalisation des couleurs**. Socle de variables identique dans Film Score et Spotting (bleu clair de sélection unifié sur `#DCEFF8` / `#143244`, `--danger`, `--ok`, `--warn`, 4 niveaux d'ombre/voile au lieu de 11), plus aucune couleur écrite en dur, mini-claviers et clavier du piano roll avec une vraie version sombre. Spotting en sombre : texte des boutons bleus en foncé, comme Film Score.
 - Film Score **V 3.01** : couleurs des fonctions harmoniques homogénéisées avec les statuts et les pistes (T orange `#E68408`, SD vert `#679127`, D rouge `#B0412B`, ★ violet `#6646A1`, au lieu de l'ocre, du vert sapin et du violet d'avant).
 
+- **GitHub adopté** finalement : dépôt privé `pandaf-code/foraccord`, créé par l'utilisateur ; tout l'historique depuis la V 2.59 y est envoyé, puis un envoi après chaque modification.
+
 ## Ce qui a été essayé puis abandonné (pour ne pas le reproposer)
 - Graphie « for. ».
 - Icône bulle pour les commentaires sur la timeline (retour aux ronds).
@@ -67,4 +69,4 @@ Décisions de l'utilisateur :
 - Interrupteur Scènes/Cues (→ onglets).
 - Étiquettes cliquables « Scènes » / « Cues » sur la timeline.
 - Clé de propriétaire pour l'enregistrement Spotting (→ tout le monde avec le lien peut enregistrer, avec fusion).
-- Supabase (→ PHP + MySQL OVH). GitHub (→ non).
+- Supabase (→ PHP + MySQL OVH). GitHub (d'abord écarté, puis adopté le 12/12/2026).
