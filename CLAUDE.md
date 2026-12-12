@@ -49,7 +49,7 @@
 
 ## Façon de travailler souhaitée
 
-- L'utilisateur **regarde chaque changement dans un aperçu** (artifact claude.ai ou panneau d'aperçu de Claude Code), puis **publie lui-même** sur OVH par FTP.
+- L'utilisateur **regarde chaque changement dans un aperçu** (artifact claude.ai ou panneau d'aperçu de Claude Code). La mise en ligne sur OVH est **automatique à chaque envoi sur `main`** (workflow GitHub Actions, voir `docs/05`) : ne rien fusionner dans `main` sans son accord.
 - **Film Score** : ne pas proposer à chaque fois « la version pour le déploiement ». Il la demande (« génère le HTML », « exporte le HTML ») quand il en a besoin.
 - **Spotting** : envoyer le fichier à jour après chaque changement lui convient.
 - Il relit souvent l'aperçu et laisse des **commentaires épinglés** sur des éléments précis : les appliquer à la lettre, un par un.
