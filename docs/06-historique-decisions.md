@@ -59,6 +59,7 @@ Décisions de l'utilisateur :
 - Film Score **V 3.01** : couleurs des fonctions harmoniques homogénéisées avec les statuts et les pistes (T orange `#E68408`, SD vert `#679127`, D rouge `#B0412B`, ★ violet `#6646A1`, au lieu de l'ocre, du vert sapin et du violet d'avant).
 
 - Film Score **V 3.02** et Spotting : ménage. Retrait du code mort (ancien export MIDI d'une seule section, ancien export WAV, fonction d'annulation vide, styles d'éléments disparus ; dans Spotting : ancien interrupteur, anciennes lignes de scène, étiquettes Scènes/Cues de la timeline, deux fonctions jamais appelées), retrait de vérifications de prudence inutiles, thème sombre écrit une seule fois par fichier. Aucun changement visible (captures avant / après identiques).
+- Film Score **V 3.03** : tonique en bleu d'accent ; l'ampoule (notes des accords allumées) a sa propre couleur, jaune `#ECD432`, au lieu de reprendre la couleur de la tonique (orange).
 - **GitHub adopté** finalement : dépôt privé `pandaf-code/foraccord`, créé par l'utilisateur ; tout l'historique depuis la V 2.59 y est envoyé, puis un envoi après chaque modification.
 
 ## Ce qui a été essayé puis abandonné (pour ne pas le reproposer)

@@ -30,7 +30,7 @@ Les deux fichiers commencent par **le même bloc de variables**, recopié à l'i
 | `--veil-video` | étiquette posée sur la vidéo | `rgba(0,0,0,.62)` | idem |
 | `--on-video` / `--on-video-muted` | texte sur la vidéo | `#FFFFFF` / `#94A1B1` | idem |
 
-Propres à Film Score : fonctions harmoniques `--fn-*`, clavier `--key-*`, lignes de gamme `--row-*`, pistes `--tr1…5`, mini-claviers `--mk-*` (voir `02-film-score.md`). Depuis la V 3.01, les **fonctions harmoniques** sont de la même famille que les statuts et les pistes : `--fn-t` = `--warn` (orange, piste 1), `--fn-sd` = `--ok` (vert, piste 2), `--fn-d` = `--danger` (rouge), `--fn-c` = `--tr5` (violet). Elles sont écrites comme des renvois (`var(--warn)`…), donc une seule valeur à changer.
+Propres à Film Score : fonctions harmoniques `--fn-*`, clavier `--key-*`, lignes de gamme `--row-*`, pistes `--tr1…5`, mini-claviers `--mk-*` (voir `02-film-score.md`). Depuis la V 3.01, les **fonctions harmoniques** sont de la même famille que les statuts et les pistes : `--fn-t` = `--accent` (bleu des widgets, depuis la V 3.03), `--fn-sd` = `--ok` (vert, piste 2), `--fn-d` = `--danger` (rouge), `--fn-c` = `--tr5` (violet). Ampoule (notes des accords allumées dans la grille) : `--lit` jaune `#ECD432` de la palette, bouton allumé en jaune avec icône foncée `--on-lit` (V 3.03). Elles sont écrites comme des renvois (`var(--warn)`…), donc une seule valeur à changer.
 
 ### Autres règles
 - **Bleu d'accent** `var(--accent)` = « le bleu des widgets » : curseurs (`input[type=range]{accent-color:var(--accent)}`), sélections, ligne active, commentaires et repères de Spotting. Quand l'utilisateur dit « mets le même bleu que le reste », c'est celui-là.

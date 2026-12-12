@@ -23,9 +23,10 @@
   --f-mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   /* Film Score */
   /* fonctions harmoniques = couleurs du socle et des pistes (meme famille) */
-  --fn-t:var(--warn); --fn-sd:var(--ok); --fn-d:var(--danger); --fn-c:var(--tr5);
+  --fn-t:var(--accent); --fn-sd:var(--ok); --fn-d:var(--danger); --fn-c:var(--tr5);
   --key-white:#FBFCFD; --key-black:#202833; --row-in:#FFFFFF; --row-ton:#E3F2FA; --row-out:#E8ECF1;
   --tr1:#E68408; --tr2:#679127; --tr3:#CE679E; --tr4:#74B5AE; --tr5:#6646A1;
+  --lit:#ECD432; --on-lit:#17202B; /* ampoule : notes des accords allumees dans la grille */
   --mk-edge:#C6CDD6; --mk-label:#4A5563; --mk-label-b:#E5EEF4; --mk-down:#4DB6E6;
   --mk-in:#DCEFF8; --mk-in-b:#1F5F80; --mk-ton:#9FD3EE; --mk-ton-b:#1580B4;
   --mk-gain:#DDF1E4; --mk-gain-ton:#9FD9B5; --mk-gain-b:#2F7F55;
@@ -771,7 +772,7 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--l
 .corner-btn.bulb-all{left:31px}
 .corner-btn.cut-btn{top:20px}.corner-btn.cut-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .no-secs #cutModeBtn{display:none!important}
-.corner-btn.on{color:var(--fn-t);border-color:var(--fn-t)}
+.corner-btn.on{background:var(--lit);border-color:var(--lit);color:var(--on-lit)}
 .corner-btn:hover{border-color:var(--accent);color:var(--accent)}
 #rollKeys{position:sticky;left:0;z-index:3}
 #rollGrid{touch-action:none;cursor:crosshair}
@@ -1084,7 +1085,7 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
     <p class="hint" id="dlNote" hidden>Les boutons d&#x2019;export n&#x2019;apparaissent pas ici : le t&#xE9;l&#xE9;chargement n&#x2019;est pas disponible dans cette vue.</p>
   </section>
 
-  <footer class="app-ver" id="appVer">V 3.02 - 12/12/2026</footer>
+  <footer class="app-ver" id="appVer">V 3.03 - 12/12/2026</footer>
 </div>
 
 <div class="toast" id="status" role="status" aria-live="polite"></div>
@@ -3078,7 +3079,7 @@ $('#tzCenter').addEventListener('click',e=>{const b=e.target.closest('[data-tz]'
 
 /* Piano roll */
 let HH=130;const RH=14,KW=60,LO=36,HI=107,NROW=HI-LO+1;
-const T={};function readTokens(){syncDark();const cs=getComputedStyle(document.documentElement);['--bg','--surface','--surface-2','--ink','--muted','--line','--accent','--accent-soft','--fn-t','--fn-d','--key-white','--key-black','--mk-edge','--mk-label','--on-accent','--row-in','--row-ton','--row-out','--fn-t','--fn-c','--tr1','--tr2','--tr3','--tr4','--tr5'].forEach(k=>T[k]=cs.getPropertyValue(k).trim());}
+const T={};function readTokens(){syncDark();const cs=getComputedStyle(document.documentElement);['--bg','--surface','--surface-2','--ink','--muted','--line','--accent','--accent-soft','--fn-t','--fn-d','--key-white','--key-black','--lit','--mk-edge','--mk-label','--on-accent','--row-in','--row-ton','--row-out','--fn-t','--fn-c','--tr1','--tr2','--tr3','--tr4','--tr5'].forEach(k=>T[k]=cs.getPropertyValue(k).trim());}
 const yOf=m=>(HI-m)*RH, mOfY=y=>HI-Math.floor(y/RH);
 function rollLen(){const pl=playLen();return ceilM(Math.max(pl>0?meter():meter()*(meter()===3?6:4),pl));}
 /* bande \u00E0 droite de la grille pour le bouton \u00AB + mesure \u00BB (en pixels) */
@@ -3192,7 +3193,7 @@ function drawGrid(){syncVelSeg();
   const sc=melScale().map(x=>mod(x+S.key)),dr=isDrumTr(CT());
   for(let m=LO;m<=HI;m++){const y=yOf(m);g.fillStyle=(dr?percMap(CT())[m]:sc.includes(mod(m)))?T['--row-in']:T['--row-out'];g.fillRect(0,y,W,RH);
     g.fillStyle=T['--line'];g.globalAlpha=mod(m)===0?1:.45;g.fillRect(0,y+RH-.5,W,mod(m)===0?1:.5);g.globalAlpha=1;}
-  {const P=totalBeats(),st=progStarts();if(P&&S.chordLit){g.fillStyle=T['--fn-t'];
+  {const P=totalBeats(),st=progStarts();if(P&&S.chordLit){g.fillStyle=T['--lit'];
     for(let k=0;k<1;k++)S.prog.forEach((c,i)=>{if(c.rest)return;const x=(k*P+st[i])*ppb,w=c.beats*ppb;const pcs=tones(c).map(t=>mod(S.key+c.root+t));const bass=mod(bassOf(c));
       for(let m=LO;m<=HI;m++){const pc=mod(m);if(!pcs.includes(pc))continue;g.globalAlpha=pc===bass?.34:.22;g.fillRect(x,yOf(m),w,RH);}});g.globalAlpha=1;}}
   g.fillStyle=T['--bg'];g.fillRect(L*ppb,0,ENDPAD,H);
