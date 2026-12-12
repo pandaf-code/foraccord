@@ -49,7 +49,9 @@ Propres à Film Score : fonctions harmoniques `--fn-*`, clavier `--key-*`, ligne
   Une feuille « Palette FOR ACCORD – couleurs Film Score » (artifact claude.ai) récapitule anciennes / nouvelles couleurs.
 - Élément sans couleur (cue sans thème) : gris très clair `#DCE1E7`.
 - Texte sur fond coloré : noir ou blanc selon la luminance (`inkOn`).
-- Mode sombre (clair / sombre / auto) : prévoir les deux valeurs à chaque nouvelle variable.
+- Mode sombre (clair / sombre / auto) : prévoir les deux valeurs à chaque nouvelle variable. Les valeurs sombres sont écrites **une seule fois** par fichier :
+  - Film Score : bloc `:root[data-dark]` ; l'attribut `data-dark` est posé par la petite fonction `syncDark()` (en tête de fichier) quand le choix est « sombre », ou « auto » avec un système en sombre. `readTokens()` l'appelle avant de lire les couleurs.
+  - Spotting (pas de choix de thème, toujours « auto ») : un seul bloc `@media (prefers-color-scheme:dark)`.
 
 ## Composants
 - **Interrupteur cadenas** (`LOCK_SVG` de Film Score) pour les on/off importants (verrou tempo, verrou mesure, repère, verrouillage d'un commentaire).

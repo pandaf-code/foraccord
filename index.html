@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FOR ACCORD</title>
 <script>(function(){try{var t=new URL(location.href).searchParams.get('e');if(t&&/^[A-Za-z0-9_-]{22}$/.test(t)){window.LISTEN_TOK=t;document.documentElement.classList.add('lsn-mode');}}catch(e){}})();</script>
+<script>/* theme effectif : data-dark si "sombre", ou "auto" avec un systeme en sombre */(function(){var d=document.documentElement,m=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;function s(){var t=d.getAttribute('data-theme'),k=t==='dark'||(t!=='light'&&!!(m&&m.matches));if(k!==d.hasAttribute('data-dark')){if(k)d.setAttribute('data-dark','');else d.removeAttribute('data-dark');}}window.syncDark=s;s();try{m&&m.addEventListener('change',s);}catch(e){}try{new MutationObserver(s).observe(d,{attributes:true,attributeFilter:['data-theme']});}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,19 +32,8 @@
   --mk-lost:#F3E6D2; --mk-lost-ton:#E6C99F; --mk-lost-b:#8A6D3B;
   --r:10px;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0F141B; --surface:#171F29; --surface-2:#1E2833; --ink:#E5E9EF; --muted:#94A1B1; --line:#2B3644;
-  --accent:#4DB6E6; --accent-soft:#143244; --on-accent:#05131B;
-  --danger:#EC8064; --ok:#94BE5E; --warn:#F0A447;
-  --key-white:#DCE2EA; --key-black:#0B0F14; --row-in:#222D39; --row-ton:#173041; --row-out:#18212B;
-  --tr1:#F0A447; --tr2:#94BE5E; --tr3:#E08FBB; --tr4:#96CBC5; --tr5:#9A82CC;
-  --mk-edge:#A3AEBB; --mk-label:#3A4552; --mk-label-b:#C3CDD8; --mk-down:#5EC3F0;
-  --mk-in:#B3D9EC; --mk-in-b:#2A7AA3; --mk-ton:#7FC4E6; --mk-ton-b:#3B9FD0;
-  --mk-gain:#BFE3CC; --mk-gain-ton:#86CBA0; --mk-gain-b:#3F9A69;
-  --mk-lost:#E5D3B5; --mk-lost-ton:#D3B07E; --mk-lost-b:#A3804A;
-  color-scheme:dark;
-}}
-:root[data-theme="dark"]{
+/* Th\0000E8me sombre : attribut data-dark pos\0000E9 par syncDark() (choix sombre, ou auto + syst\0000E8me sombre) */
+:root[data-dark]{
   --bg:#0F141B; --surface:#171F29; --surface-2:#1E2833; --ink:#E5E9EF; --muted:#94A1B1; --line:#2B3644;
   --accent:#4DB6E6; --accent-soft:#143244; --on-accent:#05131B;
   --danger:#EC8064; --ok:#94BE5E; --warn:#F0A447;
@@ -366,7 +356,7 @@ body.is-playing .lane-chord.sel:not(.now){background:var(--surface-2)}
 .panel-off{display:none!important}
 .main.one-col{grid-template-columns:minmax(0,1fr)}
 .no-multi #tracks{display:none!important}
-.no-secs #secBlocks,.no-secs .secs-hint,.no-secs .secs-head>.field,.no-secs #tempoLock,.no-secs #meterLock,.no-secs .song-card{display:none!important}
+.no-secs #secBlocks,.no-secs .secs-hint,.no-secs .secs-head>.field,.no-secs #tempoLock,.no-secs #meterLock{display:none!important}
 .secs .secs-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px}
 .secs .secs-head>div:first-child{flex:1 1 420px}
 .secs h2{margin:0;font-family:var(--f-display);font-size:16px;font-weight:700}
@@ -1094,7 +1084,7 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
     <p class="hint" id="dlNote" hidden>Les boutons d&#x2019;export n&#x2019;apparaissent pas ici : le t&#xE9;l&#xE9;chargement n&#x2019;est pas disponible dans cette vue.</p>
   </section>
 
-  <footer class="app-ver" id="appVer">V 3.01 - 12/12/2026</footer>
+  <footer class="app-ver" id="appVer">V 3.02 - 12/12/2026</footer>
 </div>
 
 <div class="toast" id="status" role="status" aria-live="polite"></div>
@@ -2460,7 +2450,7 @@ function play(from){
     /* position courante (Espace) : mesures s\u00E9lectionn\u00E9es, sinon accord s\u00E9lectionn\u00E9, dans le bloc \u00E9dit\u00E9 ; le bouton Play part du d\u00E9but (from=0) */
     if(from===undefined){const b=sg.blocks.find(x=>x.bi===S.curBlock)||sg.blocks.find(x=>x.sid===S.curSection);from=b?b.t0+Math.min(selStart(),Math.max(0,b.len-1e-3))*b.sp:0;}if(from>=sg.total)from=0;}
   else{if(!playLen())return;if(from===undefined)from=selStart();if(from>=playLen())from=0;}stopListening('play');audio();bus=ctx.createGain();bus.connect(G.input);
-  playing=true;keepAwake(true);passes=[];playT0=ctx.currentTime+.08;nextStart=playT0;schedulePass(from);setPlayIcon();$('#playhead').hidden=false;tick();if(typeof sedOpen==='function'&&sedOpen()){sedSyncBtn();sedLoop();}
+  playing=true;keepAwake(true);passes=[];playT0=ctx.currentTime+.08;nextStart=playT0;schedulePass(from);setPlayIcon();$('#playhead').hidden=false;tick();if(sedOpen()){sedSyncBtn();sedLoop();}
 }
 /* Ordonnanceur \u00AB \u00E0 la vol\u00E9e \u00BB : on ne programme que les ~0,35 s \u00E0 venir, en relisant la progression et la grille
    \u00E0 chaque passage \u2014 les notes ajout\u00E9es, d\u00E9plac\u00E9es ou supprim\u00E9es pendant la lecture sont donc prises en compte. */
@@ -2494,7 +2484,7 @@ function pump(){
 function stop(){
   if(!playing)return;playing=false;keepAwake(false);clearTimeout(timer);clearInterval(timer);cancelAnimationFrame(raf);
   if(bus){const b=bus;b.gain.setTargetAtTime(0,ctx.currentTime,.08);setTimeout(()=>b.disconnect(),700);bus=null;}
-  setPlayIcon();if(typeof sedOpen==='function'&&sedOpen()){sedSyncBtn();sedDraw();}document.querySelectorAll('#lane .lane-chord').forEach(c=>{c.classList.remove('now');c.style.setProperty('--p',0);});
+  setPlayIcon();if(sedOpen()){sedSyncBtn();sedDraw();}document.querySelectorAll('#lane .lane-chord').forEach(c=>{c.classList.remove('now');c.style.setProperty('--p',0);});
   nowIdx=-1;secProg(null);renderCircle();renderTonnetz();dedPlayPos(null);$('#playhead').hidden=true;$('#tc').textContent=fmtTC(0);$('#bb').textContent=bbText(0);
 }
 function toggle(){playing?stop():play();}
@@ -3088,7 +3078,7 @@ $('#tzCenter').addEventListener('click',e=>{const b=e.target.closest('[data-tz]'
 
 /* Piano roll */
 let HH=130;const RH=14,KW=60,LO=36,HI=107,NROW=HI-LO+1;
-const T={};function readTokens(){const cs=getComputedStyle(document.documentElement);['--bg','--surface','--surface-2','--ink','--muted','--line','--accent','--accent-soft','--fn-t','--fn-d','--key-white','--key-black','--mk-edge','--mk-label','--on-accent','--row-in','--row-ton','--row-out','--fn-t','--fn-c','--tr1','--tr2','--tr3','--tr4','--tr5'].forEach(k=>T[k]=cs.getPropertyValue(k).trim());}
+const T={};function readTokens(){syncDark();const cs=getComputedStyle(document.documentElement);['--bg','--surface','--surface-2','--ink','--muted','--line','--accent','--accent-soft','--fn-t','--fn-d','--key-white','--key-black','--mk-edge','--mk-label','--on-accent','--row-in','--row-ton','--row-out','--fn-t','--fn-c','--tr1','--tr2','--tr3','--tr4','--tr5'].forEach(k=>T[k]=cs.getPropertyValue(k).trim());}
 const yOf=m=>(HI-m)*RH, mOfY=y=>HI-Math.floor(y/RH);
 function rollLen(){const pl=playLen();return ceilM(Math.max(pl>0?meter():meter()*(meter()===3?6:4),pl));}
 /* bande \u00E0 droite de la grille pour le bouton \u00AB + mesure \u00BB (en pixels) */
@@ -3368,21 +3358,21 @@ function renderRoll(){
 }
 function selectWinAt(b){const i=WIN.findIndex(w=>b>=w.s-1e-6&&b<w.e-1e-6);if(i>=0)S.rollSel=i;}
 function previewNote(m){audio();const t=ctx.currentTime+.005;voiceStart(ctx,G.input,curInst(),m,t,.35).release(t+.35);}
-function rollAfterEdit(focusBeat){WIN=windows();if(focusBeat!==undefined)selectWinAt(focusBeat);renderRoll();save();updUndo();}
+function rollAfterEdit(focusBeat){WIN=windows();if(focusBeat!==undefined)selectWinAt(focusBeat);renderRoll();save();}
 
 /* Annuler */
 const UNDO=[],REDO=[];
 const snapS=()=>JSON.stringify(S);
-function checkpoint(){UNDO.push(snapS());if(UNDO.length>100)UNDO.shift();REDO.length=0;updUndo();}
-function updUndo(){}
+function checkpoint(){UNDO.push(snapS());if(UNDO.length>100)UNDO.shift();REDO.length=0;}
+
 function restore(str){const o=JSON.parse(str);Object.keys(S).forEach(k=>{if(k in o)S[k]=o[k];});S.sel=Math.max(0,Math.min(S.sel,S.prog.length-1));SEL.clear();
-  if(popOpen&&!S.prog[S.sel])closePop();renderAll();save();updUndo();}
+  if(popOpen&&!S.prog[S.sel])closePop();renderAll();save();}
 function undo(){const s=UNDO.pop();if(!s){setStatus('Rien \u00E0 annuler');return;}REDO.push(snapS());restore(s);setStatus('Modification annul\u00E9e');}
 function redo(){const s=REDO.pop();if(!s){setStatus('Rien \u00E0 r\u00E9tablir');return;}UNDO.push(snapS());restore(s);setStatus('Modification r\u00E9tablie');}
 
 /* Clavier */
 
-function renderAll(){if(window.SEC_READY)renderSections();renderControls();if(typeof renderSed==='function')renderSed();renderPalette();renderTimeline();renderInspector();renderSuggest();renderCircle();renderTzOps();renderTonnetz();renderCads();renderMoods();renderTray();renderRoll();}
+function renderAll(){if(window.SEC_READY)renderSections();renderControls();renderSed();renderPalette();renderTimeline();renderInspector();renderSuggest();renderCircle();renderTzOps();renderTonnetz();renderCads();renderMoods();renderTray();renderRoll();}
 function renderProgAreas(){const prev=renderLane.n;renderTimeline();renderInspector();renderSuggest();renderCircle();renderTonnetz();renderCads();renderTray();renderRoll();save();
   if(prev!=null&&S.prog.length>prev)showSelChord();}
 /* accord ajout\u00E9 : on fait d\u00E9filer pour qu'il soit visible */
@@ -3816,21 +3806,6 @@ function midiNote(a,ch,m,t,d,v){const on=Math.round(t*PPQ),off=Math.max(on+1,Mat
 const midiPack=tracks=>new Uint8Array([0x4d,0x54,0x68,0x64,0,0,0,6,0,1,0,tracks.length,(PPQ>>8)&255,PPQ&255,...tracks.flat()]);
 function trk(evts){evts.sort((a,b)=>a.tk-b.tk||a.o-b.o);let last=0;const out=[];evts.forEach(e=>{out.push(...vlq(e.tk-last),...e.b);last=e.tk;});out.push(0,0xFF,0x2F,0);
   return[0x4d,0x54,0x72,0x6b,(out.length>>>24)&255,(out.length>>>16)&255,(out.length>>>8)&255,out.length&255,...out];}
-function buildMidi(){
-  const {ev,starts,P,reps}=buildEvents({drums:true});
-  const t0=[midiText(0,3,'FOR ACCORD'),midiTempo(0,S.tempo),midiMeter(0,meter())];
-  for(let k=0;k<reps;k++)S.prog.forEach((c,i)=>{if(!c.rest)t0.push(midiText(Math.round((k*P+starts[i])*PPQ),6,chordName(c)));});
-  const mkT=(name,ch,prog,keep)=>{const a=[midiText(0,3,name),midiProg(0,ch,prog)];ev.filter(keep).forEach(e=>midiNote(a,ch,e.m,e.t,e.d,e.v));return trk(a);};
-  const isB=e=>!!e.bass,isCh=e=>!e.roll&&!e.drum&&!isB(e);
-  const tracks=[trk(t0)];
-  if(ev.some(isCh))tracks.push(mkT('Accords',0,GM[S.inst],isCh));
-  const isOr=e=>e.inst==='orch',isDr=e=>e.drum&&!isOr(e);
-  if(ev.some(isDr))tracks.push(mkT('Batterie',9,0,isDr));
-  if(ev.some(isOr))tracks.push(mkT('Percussions d\u2019orchestre',9,48,isOr));
-  if(ev.some(isB))tracks.push(mkT('Basse',1,bassGM(),isB));
-  S.tracks.forEach((t,i)=>{const mine=e=>e.roll&&!e.drum&&e.tr===i;if(ev.some(mine))tracks.push(mkT(t.name,2+i,GM[t.inst],mine));});
-  return midiPack(tracks);
-}
 /* Fichiers MIDI s\u00E9par\u00E9s pour le DAW : une piste de notes + tempo, noms d'accords en marqueurs */
 function midiFile(name,parts,markers){
   const t0=[midiText(0,3,name),midiTempo(0,S.tempo),midiMeter(0,meter())];
@@ -3840,14 +3815,6 @@ function midiFile(name,parts,markers){
   return midiPack(tracks);
 }
 function chordMarkers(){const st=progStarts();return S.prog.map((c,i)=>c.rest?null:[st[i],chordName(c)]).filter(Boolean);}
-function midiMelody(){const parts=S.tracks.map((t,i)=>({name:t.name,ch:isDrumTr(i)?9:i,prog:t.inst==='orch'?48:isDrumTr(i)?0:GM[t.inst],ev:S.roll.filter(n=>trOf(n)===i).map(n=>({t:n.s,d:n.d,m:n.m,v:.36*VEL_F[n.v||2]}))})).filter(p=>p.ev.length);
-  return midiFile('M\u00E9lodie',parts.length?parts:[{name:'M\u00E9lodie',ch:0,prog:GM[curInst()],ev:[]}],chordMarkers());}
-function midiChords(){const ev=[];let prev=null;const st=progStarts();
-  S.prog.forEach((c,i)=>{if(c.rest)return;const v=voiceChord(c,prev);prev=v;[bassOf(c),...v].forEach(m=>ev.push({t:st[i],d:c.beats,m,v:.5}));});
-  return midiFile('Accords',[{name:'Accords',ch:0,prog:GM[S.inst],ev}],chordMarkers());}
-function midiAccomp(){const saved=S.listen;S.listen='prog';const {ev,P}=buildEvents();S.listen=saved;const one=ev.filter(e=>e.t<P-1e-6);
-  const isB=e=>!!e.bass;
-  return midiFile('Accompagnement',[{name:'Accompagnement',ch:0,prog:GM[S.inst],ev:one.filter(e=>!isB(e))},{name:'Basse',ch:1,prog:bassGM(),ev:one.filter(isB)}],chordMarkers());}
 const BASS_GM={basse:32,basseC:43,piano:0,cordes:48,cuivres:58,nappe:89,chipTri:38,chip:80};
 const bassGM=()=>BASS_GM[bassInstOf()]??32;
 const progSlug=()=>(S.prog.filter(c=>!c.rest).map(chordName).join('-').replace(/\//g,'sur').replace(/[^\w\-#\u266F\u266D]+/g,'')||'progression').slice(0,50);
@@ -3866,7 +3833,6 @@ async function renderEventsBuf(list,total,onProg){const sr=44100,dur=total+3.5;c
 const renderEventsWav=async(list,total,onProg)=>wavBytes(await renderEventsBuf(list,total,onProg));
 /* \u00E9v\u00E9nements de la lecture en cours (section \u00E9dit\u00E9e), temps en secondes */
 function playSeconds(){const {ev,total}=buildEvents({drums:true});const sp=spb();return [ev.map(e=>({...e,t:e.t*sp,d:e.d*sp})),total*sp];}
-const renderWav=onProg=>renderEventsWav(...playSeconds(),onProg);
 /* MP3 192 kbit/s st\u00E9r\u00E9o : encodeur LAME (lamejs), charg\u00E9 depuis cdnjs au premier export MP3 seulement */
 const LAME_URL='https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js';let lameP=null;
 function loadLame(){return lameP||(lameP=new Promise((ok,ko)=>{if(window.lamejs&&window.lamejs.Mp3Encoder)return ok(window.lamejs);
@@ -3889,7 +3855,7 @@ const expScope=()=>PREFS.useSections&&PREFS.expScope==='song'?'song':'section';
 const expMidi=()=>PREFS.expMidi==='split'?'split':'multi';
 const slugify=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u266F/g,'#').replace(/\u266D/g,'b').replace(/[^\w\-#]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'').slice(0,60);
 /* nom de base des fichiers export\u00E9s : le nom du projet, puis la section (ou \u00AB morceau \u00BB) */
-function expBase(scope){const b=projectFileName();if(scope==='song')return b+'-morceau';const sc=PREFS.useSections&&typeof secOf==='function'?secOf(S.curSection):null;return sc?b+'-'+(slugify(sc.name)||'section'):b;}
+function expBase(scope){const b=projectFileName();if(scope==='song')return b+'-morceau';const sc=PREFS.useSections?secOf(S.curSection):null;return sc?b+'-'+(slugify(sc.name)||'section'):b;}
 async function audioFile(list,total,base,prog){const mp=expFmt()==='mp3',rs=mp?.7:1;
   const buf=await renderEventsBuf(list,total,x=>prog(x*rs));
   return mp?{name:base+'.mp3',blob:new Blob([await mp3Bytes(buf,x=>prog(rs+x*(1-rs)))],{type:'audio/mpeg'})}:{name:base+'.wav',blob:new Blob([wavBytes(buf)],{type:'audio/wav'})};}
@@ -4107,7 +4073,7 @@ function degShift(m,k){if(!k)return m;if(inScale(m))return scaleAt(scaleIdx(m)+k
 function shiftPitch(m,steps,octave){if(octave)return m+12*Math.sign(steps);return S.scaleLock?degShift(m,steps):m+steps;}
 function rposF(e){const r=gridCv.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;return{x,b:Math.max(0,x/S.rollZoom),m:mOfY(y),yf:(y%RH)/RH};}
 const selNotes=()=>S.roll.filter(n=>SEL.has(n.id));
-function commitSnap(snap){UNDO.push(snap);if(UNDO.length>100)UNDO.shift();REDO.length=0;updUndo();}
+function commitSnap(snap){UNDO.push(snap);if(UNDO.length>100)UNDO.shift();REDO.length=0;}
 gridCv.addEventListener('pointerdown',e=>{
   if(e.button===1)return;e.preventDefault();gridCv.focus({preventScroll:true});const{x,b,m,yf}=rposF(e);if(m<LO||m>HI||b>=rollLen())return;const n=noteAt(b,m);
   gridCv.setPointerCapture(e.pointerId);
@@ -4240,7 +4206,7 @@ function cutSegs(segs,s,e){const out=[];segs.forEach(g=>{const ge=g.s+g.len;if(g
 function copyBars(cut,R0){const R=R0||barRange();if(!R)return;LASTCLIP='bars';
   const notes=S.roll.filter(n=>n.s>=R.s-1e-6&&n.s<R.e-1e-6).map(n=>({tr:trOf(n),m:n.m,s:n.s-R.s,d:Math.min(n.d,R.e-n.s),v:n.v}));
   const chords=cutSegs(cutSegs(progSegs(),-1e9,R.s),R.e,1e9).filter(g=>!g.c.rest).map(g=>({s:g.s-R.s,len:g.len,c:cloneC(g.c)}));
-  const sec=typeof secOf==='function'?secOf(S.curSection):null;
+  const sec=secOf(S.curSection);
   CLIPBARS={n:R.n,meter:meter(),notes,chords,tracks:S.tracks.map(t=>({name:t.name,inst:t.inst,vol:t.vol})),from:sec?sec.name:''};
   if(cut){checkpoint();eraseBarsIn(R,BARCH);rollAfterEdit();renderAll();}
   setStatus(`${R.n} mesure${R.n>1?'s':''} ${cut?'coup\u00E9e':'copi\u00E9e'}${R.n>1?'s':''} (${notes.length} notes${chords.length?`, ${chords.length} accord${chords.length>1?'s':''}`:''}) \u00B7 Ctrl+V : colle apr\u00E8s l\u2019accord s\u00E9lectionn\u00E9, Ctrl+Maj+V : avant (ici ou dans une autre section)`);}
@@ -4634,7 +4600,7 @@ ensureSections();
 applyRollH();renderAll();
 /* ---------- Nouveau : tout remettre \u00E0 z\u00E9ro (pr\u00E9f\u00E9rences d'\u00E9coute et d'affichage conserv\u00E9es) ---------- */
 /* le projet en cours n'est plus celui enregistr\u00E9 en ligne */
-const cloudDetach=()=>{if(typeof setCloud==='function')setCloud(null);};
+const cloudDetach=()=>setCloud(null);
 $('#newBtn').onclick=()=>{cloudDetach();
   stopListening();if(PREFS.analysis===false){PREFS.analysis=true;savePrefs();applyPrefs();}if(popOpen)closePop();['tempoPop','detPop','trkPop','helpPop','circHelpPop'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true;});
   checkpoint();const keep={rollH:S.rollH,rollView:0,rollZoom:S.rollZoom,masterVol:S.masterVol,masterMute:S.masterMute,rollGrid:S.rollGrid,rollWin:S.rollWin,customStyles:S.customStyles,customDrums:S.customDrums};
