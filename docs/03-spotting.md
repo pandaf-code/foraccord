@@ -7,7 +7,7 @@ Vidéo : YouTube **non répertoriée, intégration autorisée**, pilotée par l'
 Découper le film en scènes, placer les cues (In/Out), leur donner un thème, une intention, un état d'avancement, noter commentaires et repères, écouter une maquette ou une progression sur l'image, recaler le travail quand le montage change, partager le projet avec l'équipe.
 
 ## Mise en page
-- **Timeline en haut** : règle, bande « Comm. » (commentaires et repères), bande « Scènes », bande « Cues ». Étiquettes simples non cliquables (colonne de 54 px). Zoom au curseur bleu.
+- **Timeline en haut** : règle, bande « Com. » (commentaires et repères), bande « Scènes », bande « Cues ». Étiquettes simples non cliquables (colonne de 54 px). Zoom au curseur bleu.
 - **Vidéo à gauche** (50 % de l'écran par défaut), commentaires affichés dessous pendant 5 s.
 - **Transport** : lecture, **×1 / ×2**, timecode, puis à droite le mélange (icône couper la musique, volume musique, icône film, volume vidéo).
 - **Panneau de droite à onglets** : **Scènes | Cues | Commentaires** (Tab pour passer de l'un à l'autre). La liste défile dans le bloc : timeline et vidéo restent visibles. On édite soit les scènes, soit les cues, jamais les deux à la fois (`paneGuard`).
@@ -30,7 +30,7 @@ Découper le film en scènes, placer les cues (In/Out), leur donner un thème, u
 - Un **repère** est un commentaire avec l'interrupteur « Repère » activé. Commentaire = **rond** ; repère = **losange** avec un trait vertical qui touche le losange et traverse les scènes, suivi de son libellé (graisse normale, non cliquable, tronqué à l'espace disponible).
 - Interrupteur **cadenas** : verrouillé = forme pleine, non déplaçable ; libre = point blanc au centre. **Activer « Repère » active aussi le cadenas.**
 - Tout en **bleu des widgets** (`var(--accent)`).
-- Clic sur la bande Comm. : nouveau commentaire. **R** pose un repère verrouillé (onglets Scènes et Commentaires) ; à l'arrêt, la fenêtre s'ouvre, en lecture un simple message.
+- Bande **Com.** avec un petit **crayon** (même bouton que Film Score) : crayon enfoncé = mode édition, un clic sur la bande crée un commentaire ; crayon relâché, un clic sur la bande déplace seulement la tête de lecture. Les points existants restent cliquables et déplaçables dans les deux cas. **R** pose un repère verrouillé (onglets Scènes et Commentaires) ; à l'arrêt, la fenêtre s'ouvre, en lecture un simple message.
 - Onglet **Commentaires** : tous les commentaires et repères, filtres Tous / Commentaires / Repères, détail dans le panneau (timecode, Lire d'ici, interrupteurs, texte, supprimer, précédent/suivant).
 
 ## Musique par cue

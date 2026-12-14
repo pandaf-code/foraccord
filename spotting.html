@@ -121,12 +121,15 @@ body.wide .split{display:none}
 .marks .go,.sync .go{font:12px var(--f-mono);color:var(--accent);background:none;border:0;padding:0 2px}
 
 .vid-add{margin-top:4px;pointer-events:auto}
-.tl-com{position:relative;height:14px;margin-top:4px;border-radius:4px;background:color-mix(in srgb,var(--surface-2) 70%,transparent);cursor:copy}
-.tl-com:hover{background:var(--accent-soft)}
+.tl-com{position:relative;height:14px;margin-top:4px;border-radius:4px;background:color-mix(in srgb,var(--surface-2) 70%,transparent)}
+body.com-edit .tl-com{cursor:copy}body.com-edit .tl-com:hover{background:var(--accent-soft)}
 .tl-dot{position:absolute;top:2px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--accent);cursor:grab;touch-action:none;z-index:2;box-shadow:0 0 0 1.5px var(--surface)}
 .tl-dot:hover,.tl-dot.drag{transform:scale(1.35)}.tl-dot.on{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--accent)}
 .tl-clbl{position:absolute;top:0;height:14px;line-height:14px;font-size:10.5px;font-weight:400;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;z-index:1}
-.lbl-com{font-size:11px}
+.lbl-com{font-size:11px;padding-right:5px}
+.tl-pen{margin-left:auto;width:16px;height:16px;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--surface-2);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.tl-pen svg{width:10px;height:10px;fill:currentColor}.tl-pen:hover{border-color:var(--accent);color:var(--accent)}
+.tl-pen[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .com-now{display:grid;gap:4px}.com-now[hidden]{display:none}
 .com-now button{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;padding:7px 10px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--surface);color:var(--ink);font-size:13.5px;line-height:1.35}
 .com-now button:hover{background:var(--accent-soft)}.com-now .mono{font:11.5px var(--f-mono);color:var(--muted);flex:none}
@@ -332,11 +335,11 @@ table.wt{width:100%;border-collapse:collapse;font-size:13px}
   <div class="tl-top"><b>Timeline</b><div class="tl-legend" id="legend"></div>
     <div class="tl-zoom"><label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="12" step="0.5" value="1"></div></div>
   <div class="tl-body">
-    <div class="tl-labels" id="tlLabels"><div style="height:18px"></div><div class="lbl-com" title="Commentaires">Comm.</div><div>Sc&#xE8;nes</div><div>Cues</div></div>
+    <div class="tl-labels" id="tlLabels"><div style="height:18px"></div><div class="lbl-com"><span title="Commentaires">Com.</span><button class="tl-pen" id="comEditBtn" aria-pressed="false" title="Mode &#xE9;dition : clic sur la bande pour ajouter un commentaire" aria-label="Mode &#xE9;dition des commentaires"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button></div><div>Sc&#xE8;nes</div><div>Cues</div></div>
     <div class="tl-scroll" id="tlScroll"><div class="tl-in" id="tlIn">
       <div id="tlGaps"></div>
       <div class="tl-ruler" id="ruler"></div>
-      <div class="tl-com" id="laneCom" title="Clic : ajouter un commentaire &#xE0; cet instant"></div>
+      <div class="tl-com" id="laneCom"></div>
       <div class="tl-lane" id="laneScenes" style="height:28px"></div>
       <div class="tl-lane" id="laneCues"></div>
       <div class="tl-head" id="tlHead"></div>
@@ -704,7 +707,7 @@ function renderComNow(t){const act=D.comments.filter(m=>m.text&&t>=m.t-.04&&t<m.
   el.innerHTML=act.map(m=>`<button data-comopen="${m.id}"${m.mark?' class="mk"':''} title="Ouvrir le commentaire"><span class="mono">${tcOf(m.t)}</span><span class="tx">${esc(m.text)}</span></button>`).join('');
   document.querySelectorAll('.tl-dot').forEach(d=>d.classList.toggle('on',act.some(m=>m.id===+d.dataset.com)));
   document.querySelectorAll('[data-crow]').forEach(r=>r.classList.toggle('now',act.some(m=>m.id===+r.dataset.crow)));}
-function comsHtml(list,sceneMode){return `<ul class="coms">${list.length?list.map(m=>`<li><i class="cdot${m.mark?' mk':''}" title="${m.mark?'Rep\u00E8re':'Commentaire'}"></i><button class="go" data-cgo="${m.t}" title="Aller \u00E0 ce moment">${tcOf(m.t)}</button><span class="tx">${m.mark?'<b class="mk-l">Rep\u00E8re</b> ':''}${esc(m.text)||'<span style="color:var(--muted)">sans texte</span>'}</span><button class="btn sm" data-comopen="${m.id}">Modifier</button></li>`).join(''):'<li style="color:var(--muted);font-size:12.5px">Rien ici. Clique sur la bande \u00AB Comm. \u00BB de la timeline pour ajouter un commentaire ou un rep\u00E8re.</li>'}</ul>`;}
+function comsHtml(list,sceneMode){return `<ul class="coms">${list.length?list.map(m=>`<li><i class="cdot${m.mark?' mk':''}" title="${m.mark?'Rep\u00E8re':'Commentaire'}"></i><button class="go" data-cgo="${m.t}" title="Aller \u00E0 ce moment">${tcOf(m.t)}</button><span class="tx">${m.mark?'<b class="mk-l">Rep\u00E8re</b> ':''}${esc(m.text)||'<span style="color:var(--muted)">sans texte</span>'}</span><button class="btn sm" data-comopen="${m.id}">Modifier</button></li>`).join(''):'<li style="color:var(--muted);font-size:12.5px">Rien ici. Active le crayon de la bande \u00AB Com. \u00BB puis clique sur la bande pour ajouter un commentaire ou un rep\u00E8re.</li>'}</ul>`;}
 
 /* ========== Recalage sur un nouveau montage ========== */
 let RC=null,RC_OLDYT=null;
@@ -922,7 +925,7 @@ function renderComs(){const el=$('#comsPanel');if(UI.pane!=='coms'){el.innerHTML
   const list=D.comments.filter(m=>f==='all'||(f==='mk'?m.mark:!m.mark));
   const head=`<div class="cues-head">${paneTabs()}<span style="flex:1"></span><span class="seg2" role="group" aria-label="Afficher">${[['all','Tous',D.comments.length],['com','Commentaires',nc],['mk','Rep\u00E8res',nm]].map(([k,l,n])=>`<button data-cf="${k}" aria-pressed="${f===k}">${l} ${n}</button>`).join('')}</span></div>`;
   el.innerHTML=head+`<div class="pane-scroll">${list.length?`<ul class="cue-list">${list.map(m=>`<li class="cue-row cm-row" data-crow="${m.id}" tabindex="0"><span class="sk" data-cseek="${m.t}" title="Aller \u00E0 ce moment"><span class="pi"><i class="cdot${m.mark?' mk':''}"></i></span><b style="font:500 11.5px var(--f-mono)">${tcOf(m.t)}</b></span><span class="tx"><span class="l1"><span class="t">${m.mark?'<b class="mk-l">Rep\u00E8re</b> ':''}${esc((m.text||'').split('\n')[0])||'<span style="color:var(--muted)">sans texte</span>'}</span>${m.lock?'<span title="Verrouill\u00E9" style="color:var(--muted);font-size:11px">\uD83D\uDD12\uFE0E</span>':''}</span><span class="sub"><span>${comWhere(m)}</span></span></span><span class="int">${esc((m.text||'').split('\n').slice(1).join(' '))}</span></li>`).join('')}</ul>`
-    :`<div class="empty">${D.comments.length?'Rien dans ce filtre.':'Aucun commentaire. Clique sur la bande \u00AB Comm. \u00BB de la timeline pour en ajouter un, ou tape R pour poser un rep\u00E8re.'}</div>`}</div>`;
+    :`<div class="empty">${D.comments.length?'Rien dans ce filtre.':'Aucun commentaire. Active le crayon de la bande \u00AB Com. \u00BB puis clique sur la bande pour en ajouter un, ou tape R pour poser un rep\u00E8re.'}</div>`}</div>`;
   comNowK='';}
 function renderPanes(){const rc=!!RC,sc=!rc&&UI.pane==='scenes',cu=!rc&&UI.pane==='cues',co=!rc&&UI.pane==='coms';document.body.classList.toggle('recal',rc);$('#recalPanel').hidden=!rc;document.body.classList.toggle('pane-scenes',sc);document.body.classList.toggle('pane-cues',cu);document.body.classList.toggle('pane-coms',co);
   $('#scenesPanel').hidden=!sc;$('#cuesPanel').hidden=!cu;$('#comsPanel').hidden=!co;$('#barScenes').hidden=true;$('#barCues').hidden=true;
@@ -1128,10 +1131,14 @@ function endTlDrag(e){const d=tlDrag;if(!d||e.pointerId!==d.id)return;tlDrag=nul
   if(!d.moved){seek(d.c.in);openCue(d.c.id);return;}$('#pendIn').textContent='';
   if(d.c.in!==d.a||d.c.out!==d.b){UNDO.push(d.snap);if(UNDO.length>80)UNDO.shift();REDO.length=0;save();if(UI.view==='detail'&&UI.cue!==d.c.id)UI.cue=d.c.id;renderAll();toast(`${d.c.num} : ${tcOf(d.c.in)} \u2192 ${tcOf(d.c.out)} \u00B7 Ctrl+Z pour annuler`);}}
 $('#tlIn').addEventListener('pointerup',endTlDrag);$('#tlIn').addEventListener('pointercancel',endTlDrag);
+/* crayon de la bande Com. : on n'ajoute un commentaire en cliquant sur la bande qu'en mode \u00E9dition (comme le bouton ciseaux de Film Score) */
+let COM_EDIT=false;
+$('#comEditBtn').addEventListener('click',e=>{e.stopPropagation();COM_EDIT=!COM_EDIT;e.currentTarget.setAttribute('aria-pressed',String(COM_EDIT));document.body.classList.toggle('com-edit',COM_EDIT);
+  toast(COM_EDIT?'Mode \u00E9dition : clic sur la bande Com. pour ajouter un commentaire':'Mode \u00E9dition d\u00E9sactiv\u00E9');});
 $('#tlIn').addEventListener('click',e=>{if(tlNoClick)return;
   const cl=e.target.closest('[data-comlbl]');if(cl){const m=D.comments.find(x=>x.id===+cl.dataset.comlbl);if(m){seek(m.t);openCom(m.id);}return;}
   if(RC&&e.target.closest('#laneCom'))return;
-  if(e.target.closest('#laneCom')&&!e.target.closest('[data-com]')){const r=$('#tlIn').getBoundingClientRect(),fr=1/fpsR();const t=Math.max(T0(),Math.min(T1(),Math.round((T0()+(e.clientX-r.left)/r.width*(T1()-T0()))/fr)*fr));seek(t);openCom(null,t);return;}const mk=e.target.closest('[data-mark]');if(mk){const m=D.comments.find(x=>x.id===+mk.dataset.mark);if(m)seek(m.t);return;}const q=e.target.closest('[data-cue]');if(q){const c=D.cues.find(x=>x.id===+q.dataset.cue);if(c){seek(c.in);openCue(c.id);}return;}
+  if(COM_EDIT&&e.target.closest('#laneCom')&&!e.target.closest('[data-com]')){const r=$('#tlIn').getBoundingClientRect(),fr=1/fpsR();const t=Math.max(T0(),Math.min(T1(),Math.round((T0()+(e.clientX-r.left)/r.width*(T1()-T0()))/fr)*fr));seek(t);openCom(null,t);return;}const mk=e.target.closest('[data-mark]');if(mk){const m=D.comments.find(x=>x.id===+mk.dataset.mark);if(m)seek(m.t);return;}const q=e.target.closest('[data-cue]');if(q){const c=D.cues.find(x=>x.id===+q.dataset.cue);if(c){seek(c.in);openCue(c.id);}return;}
   const r=$('#tlIn').getBoundingClientRect();seek(T0()+(e.clientX-r.left)/r.width*(T1()-T0()));
   const sc=e.target.closest('[data-scene]');if(sc&&UI.pane==='scenes')openScene(+sc.dataset.scene);});
 $('#tlIn').addEventListener('dblclick',e=>{const s=e.target.closest('[data-scene]');if(s){const i=+s.dataset.scene;seek(sStart(i)+.01);if(UI.pane!=='scenes')setPane('scenes');openScene(i);const n=spanel.querySelector('[data-sf="name"]');if(n){n.focus();n.select();}}});
