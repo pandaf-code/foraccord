@@ -259,7 +259,8 @@ body.pane-cues #laneScenes .tl-scene{cursor:default}
 .cue-row .l1{display:flex;align-items:center;gap:6px;min-width:0}.cue-row .l1 .au-ico{width:13px;height:13px}.au-ico.miss{color:var(--danger)}
 .mix .mx svg,.mix .mx-ico svg{width:16px;height:16px}.mix .mx-ico{display:inline-flex;color:var(--muted);margin-left:6px}
 .mix .mx[aria-pressed=true]{color:var(--danger);border-color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,var(--surface))}
-.mix .mx[aria-pressed=true] svg{opacity:.6}
+.mix .mx[aria-pressed=true] svg>:not(.sl){opacity:.55}
+.mix .mx .sl{display:none}.mix .mx[aria-pressed=true] .sl{display:inline}.mix .mx-v{margin-left:6px}
 .mix{margin-left:auto;display:flex;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}.mix[hidden]{display:none}
 .mix label{display:inline-flex;align-items:center;gap:6px}.mix input[type=range]{width:70px}.au input[type=range]{width:90px;accent-color:var(--accent)}
 .mix button[aria-pressed=true]{border-color:var(--danger);color:var(--danger)}
@@ -365,7 +366,7 @@ table.wt{width:100%;border-collapse:collapse;font-size:13px}
       <button class="btn icon" id="bFwd" aria-label="Avancer d&#x2019;une seconde" title="+1 s (&#x2192;)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 6v12l8.5-6zM3 6v12l8.5-6z"/></svg></button>
       <button class="btn icon" id="bNextScene" aria-label="Sc&#xE8;ne suivante" title="Sc&#xE8;ne suivante"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
       <span id="tcBig">01:00:00:00</span><span id="pendIn"></span>
-      <div class="mix" id="mix" hidden><button class="btn icon mx" id="mixMute" aria-pressed="false" title="Couper la musique (M)" aria-label="Couper la musique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 17.5V6.2l11-2.2v11.3a3 3 0 1 1-2-2.8V7.5l-7 1.4v8.6a3 3 0 1 1-2-2.8z"/></svg></button><input type="range" id="mixMus" min="0" max="1" step="0.05" aria-label="Volume de la musique" title="Volume de la musique"><span class="mx-ico" title="Volume de la vid&#xE9;o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></svg></span><input type="range" id="mixVid" min="0" max="100" step="5" aria-label="Volume de la vid&#xE9;o" title="Volume de la vid&#xE9;o"></div>
+      <div class="mix" id="mix" hidden><button class="btn icon mx" id="mixMute" aria-pressed="false" title="Couper la musique (M)" aria-label="Couper la musique"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 17.5V6.2l11-2.2v11.3a3 3 0 1 1-2-2.8V7.5l-7 1.4v8.6a3 3 0 1 1-2-2.8z"/><path class="sl" d="M3.5 3.5l17 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><input type="range" id="mixMus" min="0" max="1" step="0.05" aria-label="Volume de la musique" title="Volume de la musique"><button class="btn icon mx mx-v" id="mixVMute" aria-pressed="false" title="Couper le son de la vid&#xE9;o" aria-label="Couper le son de la vid&#xE9;o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/><path class="sl" d="M3.5 3.5l17 17" stroke-width="2.2" stroke-linecap="round"/></svg></button><input type="range" id="mixVid" min="0" max="100" step="5" aria-label="Volume de la vid&#xE9;o" title="Volume de la vid&#xE9;o"></div>
     </div>
     <div class="com-now" id="comNow" hidden></div>
     <input type="file" id="auFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
@@ -545,14 +546,14 @@ async function setupVideo(){const id=ytId(D.film.yt);
   setVidMsg('Chargement de la vid\u00E9o\u2026');
   try{await loadYtApi();}catch(e){setVidMsg('La vid\u00E9o YouTube ne peut pas se charger ici.<br>L\u2019horloge avance sans image.');renderAll();return;}
   P.yt=new YT.Player('ytBox',{videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{rel:0,modestbranding:1,playsinline:1,disablekb:1,controls:0,fs:0,iv_load_policy:3,cc_load_policy:0,cc_lang_pref:'zz',hl:'fr'},
-    events:{onReady:()=>{noCaptions();try{P.yt.setPlaybackRate(P.rate);}catch(e){}try{P.yt.setVolume(MIX.video);}catch(e){}P.mode='yt';P.ready=true;P.dur=P.yt.getDuration()||0;$('#vidEmpty').hidden=true;seek(P.t);renderAll();},
+    events:{onReady:()=>{noCaptions();try{P.yt.setPlaybackRate(P.rate);}catch(e){}applyVidVol(true);P.mode='yt';P.ready=true;P.dur=P.yt.getDuration()||0;$('#vidEmpty').hidden=true;seek(P.t);renderAll();},
       onStateChange:e=>{P.ytState=e.data;if(e.data===1&&!P.want){try{P.yt.pauseVideo();}catch(_){}}if(e.data===1||e.data===3)noCaptions();if(e.data===1){const d=P.yt.getDuration();if(d&&Math.abs(d-P.dur)>.5){P.dur=d;renderAll();}}},
       onError:()=>{P.mode='sim';P.clock='sim';P.ready=false;setVidMsg('YouTube refuse cette vid\u00E9o (priv\u00E9e, ou int\u00E9gration d\u00E9sactiv\u00E9e).<br>Mets-la en \u00AB non r\u00E9pertori\u00E9e \u00BB et autorise l\u2019int\u00E9gration.');renderAll();}}});}
 
 
 /* ========== MP3 des cues (stock\u00E9s dans le navigateur, IndexedDB) ========== */
 const AU=new Map(),BURL={},MISS=new Set(),AUPEND=new Set();let auForce=false,auWarned=false;
-const MIXKEY='fa-spotting-mix';const MIX=(()=>{try{const m=JSON.parse(localStorage.getItem(MIXKEY)||'{}');return {music:m.music==null?1:+m.music,video:m.video==null?100:+m.video,mute:!!m.mute};}catch(e){return {music:1,video:100,mute:false};}})();
+const MIXKEY='fa-spotting-mix';const MIX=(()=>{try{const m=JSON.parse(localStorage.getItem(MIXKEY)||'{}');return {music:m.music==null?1:+m.music,video:m.video==null?100:+m.video,mute:!!m.mute,vmute:!!m.vmute};}catch(e){return {music:1,video:100,mute:false,vmute:false};}})();
 function saveMix(){try{localStorage.setItem(MIXKEY,JSON.stringify(MIX));}catch(e){}}
 let idbP=null;
 function idb(){if(!idbP)idbP=new Promise((res,rej)=>{try{const r=indexedDB.open('fa-spotting-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}});idbP.catch(()=>{});return idbP;}
@@ -656,8 +657,9 @@ function auSync(t){const on0=auPlaying()&&!MIX.mute,seen=new Set(),tm=performanc
     else if(!el.paused)el.pause();}
   for(const [id,a] of AU)if(!seen.has(id)){a.el.pause();AU.delete(id);}
   auForce=false;}
-function renderMix(){const has=D.cues.some(c=>c.audio||c.prog);$('#mix').hidden=!has;$('#mixMus').value=MIX.music;$('#mixVid').value=MIX.video;$('#mixMute').setAttribute('aria-pressed',MIX.mute);$('#mixMute').title=MIX.mute?'Musique coup\u00E9e : clic pour la r\u00E9tablir (M)':'Couper la musique (M)';}
-function applyVidVol(){if(P.ready)try{P.yt.setVolume(MIX.video);}catch(e){}}
+function renderMix(){const has=D.cues.some(c=>c.audio||c.prog);$('#mix').hidden=!has;$('#mixMus').value=MIX.music;$('#mixVid').value=MIX.video;$('#mixMute').setAttribute('aria-pressed',MIX.mute);$('#mixMute').title=MIX.mute?'Musique coup\u00E9e : clic pour la r\u00E9tablir (M)':'Couper la musique (M)';$('#mixVMute').setAttribute('aria-pressed',MIX.vmute);$('#mixVMute').title=MIX.vmute?'Son de la vid\u00E9o coup\u00E9 : clic pour le r\u00E9tablir':'Couper le son de la vid\u00E9o';}
+function applyVidVol(f){if(P.ready||f)try{P.yt.setVolume(MIX.video);if(MIX.vmute)P.yt.mute();else P.yt.unMute();}catch(e){}}
+function toggleVMute(){MIX.vmute=!MIX.vmute;saveMix();applyVidVol();renderMix();toast(MIX.vmute?'Son de la vid\u00E9o coup\u00E9':'Son de la vid\u00E9o r\u00E9tabli');}
 function toggleMute(){MIX.mute=!MIX.mute;saveMix();renderMix();toast(MIX.mute?'Musique coup\u00E9e':'Musique r\u00E9tablie');}
 const NOTE='<svg class="au-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5V6.2l11-2.2v11.3a3 3 0 1 1-2-2.8V7.5l-7 1.4v8.6a3 3 0 1 1-2-2.8z" transform="translate(-2 0)"/></svg>';
 
@@ -1271,7 +1273,7 @@ $('#comText').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.m
 $('#auFile').addEventListener('change',e=>{const f=e.target.files[0],c=D.cues.find(x=>x.id===UI.auFor);e.target.value='';if(f&&c)attachAudio(c,f);});
 $('#mixMus').addEventListener('input',e=>{MIX.music=+e.target.value;saveMix();});
 $('#mixVid').addEventListener('input',e=>{MIX.video=+e.target.value;saveMix();applyVidVol();});
-$('#mixMute').onclick=toggleMute;
+$('#mixMute').onclick=toggleMute;$('#mixVMute').onclick=toggleVMute;
 /* r\u00E9glages du film */
 function openFilm(){$('#fNumLock').checked=!!D.film.numLock;$('#fPre').value=preS()?String(preS()):'';$('#fPost').value=postS()?String(postS()):'';$('#fShift').value='';$('#fTitle').value=D.film.title;$('#fYt').value=D.film.yt;$('#fFps').value=D.film.fps;$('#fStart').value=D.film.tcStart;openDlg('#dlgFilm');}
 $('#btnFilm').onclick=openFilm;
