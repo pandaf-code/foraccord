@@ -62,6 +62,7 @@ Décisions de l'utilisateur :
 - Film Score **V 3.03** : tonique en bleu d'accent ; l'ampoule (notes des accords allumées) a sa propre couleur, jaune `#ECD432`, au lieu de reprendre la couleur de la tonique (orange).
 - Film Score **V 3.04** : la section **Thème** prend le bleu d'accent `#1580B4` (le bleu de la sélection dans le piano roll) au lieu du bleu ciel `#6EA3DC`. Couleur fixe, la même en clair et en sombre, comme les autres sections.
 - Film Score **V 3.05** (18/12/2026) : bloc **Progressions** (Cadences + Ambiances réunies, rangées par besoin de la scène : Ouvrir, Installer, Faire monter, Basculer, Laisser en suspens, Conclure ; filtre Émotion commun) ; 5 rythmes Film (timbales accordées sur la tonique, caisse claire militaire, tic-tac aux wood-blocks, toms tribaux, pulsation bande-annonce) ; cadence à la sixte augmentée ; 6 ambiances modales (dorien ×2, mixolydien, phrygien, lydien, mineur mélodique) ; note caractéristique du mode surlignée dans le piano roll.
+- Film Score **V 3.06** (18/12/2026) : Progressions — filtre « Dans la gamme » sur tous les onglets, mêmes actions sur toutes les cartes (écouter, remplacer, ajouter, copier en texte), 14 enchaînements ajoutés pour couvrir chaque onglet × émotion en majeur et en mineur.
 - **GitHub adopté** finalement : dépôt privé `pandaf-code/foraccord`, créé par l'utilisateur ; tout l'historique depuis la V 2.59 y est envoyé, puis un envoi après chaque modification.
 
 ## Ce qui a été essayé puis abandonné (pour ne pas le reproposer)

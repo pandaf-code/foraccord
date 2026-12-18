@@ -1,6 +1,6 @@
 # 02 — FOR ACCORD Film Score (`index.html`)
 
-État de référence : **V 3.05 - 18/12/2026**.
+État de référence : **V 3.06 - 18/12/2026**.
 Sous-titre : « Film Score » (remplace l'ancien « Assistant d'harmonie à l'image »).
 
 ## Ce que fait l'appli, bloc par bloc
@@ -47,7 +47,7 @@ L'écran est fait de blocs (panneaux). Certains sont masqués par défaut et s'a
 - **Et ensuite ?** : propositions d'accord suivant, avec le rapport (cadence, médiante, emprunt…).
 - **Cycle des quintes** (trait de la progression, rond blanc = premier accord).
 - **Grille tonale (Tonnetz)** : triangles = accords, transformations néo-riemanniennes (P, R, L, S, N, H), centrage tonalité / accord en cours.
-- **Progressions** (V 3.05, réunit les anciens blocs Cadences et Ambiances) : onglets selon ce que la scène demande — **Ouvrir** (les ambiances : progression + réglages + mélodie proposée ; « Remplacer : Accords / Accords + mélodie »), **Installer** (boucles), **Faire monter**, **Basculer**, **Laisser en suspens**, **Conclure** (enchaînements de `CADS`, champ `f`, plusieurs onglets possibles). Filtre **Émotion** commun (champ `e` des CADS = clés de `MOOD_CATS`), filtres Couleur (dans le mode / emprunts) et nombre d'accords ; repère si l'enchaînement est déjà dans la progression. Onglet retenu dans `PREFS.progTab` ; `PREFS.hide.prog` repris de `cad`/`moods`.
+- **Progressions** (V 3.05, réunit les anciens blocs Cadences et Ambiances) : onglets selon ce que la scène demande — **Ouvrir** (les ambiances : progression + réglages + mélodie proposée ; « Remplacer : Accords / Accords + mélodie »), **Installer** (boucles), **Faire monter**, **Basculer**, **Laisser en suspens**, **Conclure** (enchaînements de `CADS`, champ `f`, plusieurs onglets possibles). Filtre **Émotion** commun (champ `e` des CADS = clés de `MOOD_CATS`), filtres Couleur (« Dans la gamme » / « Avec emprunts », sur tous les onglets, ambiances comprises) et nombre d'accords ; repère si l'enchaînement est déjà dans la progression. Depuis la V 3.06, toutes les cartes ont les mêmes actions : ▶ écoute, Remplacer (Accords, + mélodie pour les ambiances), Ajouter, Copier (texte au format de l'éditeur texte, `chordsToText`) ; une mesure par accord. Au moins un enchaînement par onglet × émotion, en majeur comme en mineur (attention : `cadList` élimine les doublons d'accords). Onglet retenu dans `PREFS.progTab` ; `PREFS.hide.prog` repris de `cad`/`moods`.
 
 ### Sauvegarde, import, export
 - **Projet** : nom (sert aussi aux fichiers exportés).

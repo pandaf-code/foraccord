@@ -688,6 +688,8 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border:1px solid var(--l
 .mood-chip i{font-style:normal;font-family:var(--f-mono);font-size:10px;color:var(--muted)}
 .mood-use{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .mood-use .seg button{font-size:12.5px;padding:4px 9px}
+.cad>.mood-use{margin-top:2px}
+.cad-top .mood-title{display:flex;align-items:center;gap:7px}
 
 /* Cadences */
 .cads{display:grid;gap:18px}
@@ -1043,8 +1045,8 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
       <button data-pt="ouvrir" aria-pressed="true">Ouvrir</button><button data-pt="installer" aria-pressed="false">Installer</button><button data-pt="monter" aria-pressed="false">Faire monter</button><button data-pt="basculer" aria-pressed="false">Basculer</button><button data-pt="suspens" aria-pressed="false">Laisser en suspens</button><button data-pt="conclure" aria-pressed="false">Conclure</button></div>
     <div class="prog-filters">
       <div class="field"><span class="lbl">&#xC9;motion</span><div class="seg mood-cats" id="moodCats" role="group" aria-label="Filtrer par &#xE9;motion"></div></div>
-      <div class="field cad-only"><span class="lbl">Couleur</span><div class="seg" id="cadFilter">
-        <button data-cf="all" aria-pressed="true">Toutes</button><button data-cf="mode" aria-pressed="false">Dans le mode</button><button data-cf="emp" aria-pressed="false">Avec emprunts</button></div></div>
+      <div class="field"><span class="lbl">Couleur</span><div class="seg" id="cadFilter">
+        <button data-cf="all" aria-pressed="true">Toutes</button><button data-cf="mode" aria-pressed="false" title="Seulement les accords de la gamme choisie (tonalit&#xE9; et mode en cours)">Dans la gamme</button><button data-cf="emp" aria-pressed="false">Avec emprunts</button></div></div>
       <div class="field cad-only"><span class="lbl">Accords</span><div class="seg" id="cadLen"><button data-cl="0" aria-pressed="true">Tous</button><button data-cl="3" aria-pressed="false">3</button><button data-cl="4" aria-pressed="false">4</button><button data-cl="5" aria-pressed="false">5</button></div></div>
     </div>
     <div class="moods" id="moods"></div>
@@ -1083,7 +1085,7 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
     <p class="hint" id="dlNote" hidden>Les boutons d&#x2019;export n&#x2019;apparaissent pas ici : le t&#xE9;l&#xE9;chargement n&#x2019;est pas disponible dans cette vue.</p>
   </section>
 
-  <footer class="app-ver" id="appVer">V 3.05 - 18/12/2026</footer>
+  <footer class="app-ver" id="appVer">V 3.06 - 18/12/2026</footer>
 </div>
 
 <div class="toast" id="status" role="status" aria-live="polite"></div>
@@ -2168,6 +2170,15 @@ const MOOD_CATS=[
 {const pos={};MOOD_CATS.forEach(([k,,names],ci)=>names.forEach((n,ni)=>pos[n]={cat:k,o:ci*100+ni}));
   MOODS.forEach(m=>{const p=pos[m.n]||{cat:'ailleurs',o:9999};m.cat=p.cat;m.o=p.o;});MOODS.sort((a,b)=>a.o-b.o);}
 let moodCat='all';
+/* rang\u00E9e d'actions commune aux cartes du bloc Progressions (ambiances et encha\u00EEnements) */
+function progUse(kind,i,mel){const a=kind==='cad'?'data-cad-a':'data-mood-a';
+  return `<div class="mood-use"><span class="lbl">Remplacer</span><div class="seg"><button ${a}="rep:${i}" title="Remplace ta progression par ces accords${kind==='mood'?' (avec les r\u00E9glages : tempo, instrument, style)':''}">Accords</button>${mel?`<button ${a}="mel:${i}" title="Remplace aussi les notes du piano roll par la m\u00E9lodie propos\u00E9e">Accords + m\u00E9lodie</button>`:''}</div>
+    <div class="seg"><button ${a}="add:${i}" title="Ajoute ces accords apr\u00E8s l\u2019accord s\u00E9lectionn\u00E9">Ajouter</button><button ${a}="copy:${i}" title="Copie les accords en texte, \u00E0 coller dans l\u2019\u00E9diteur texte du piano roll (crayon)">Copier</button></div></div>`;}
+function copyChords(chs,name){const txt=chordsToText(chs);
+  const done=()=>setStatus(`\u00AB ${name} \u00BB copi\u00E9 : ${txt} (colle-le dans l\u2019\u00E9diteur texte, le crayon du piano roll)`);
+  try{navigator.clipboard.writeText(txt).then(done,()=>setStatus(`Copie refus\u00E9e par le navigateur. Le texte : ${txt}`));}catch(e){setStatus(`Copie impossible ici. Le texte : ${txt}`);}}
+/* place des accords dans la progression : apr\u00E8s l'accord s\u00E9lectionn\u00E9, ou \u00E0 la place de toute la progression */
+function putChords(xs,replace){checkpoint();if(replace){S.prog=xs;S.sel=0;}else{const at=S.prog.length?Math.min(S.sel+1,S.prog.length):0;S.prog.splice(at,0,...xs);S.sel=at+xs.length-1;}renderProgAreas();}
 /* bloc Progressions : rang\u00E9 selon ce que la sc\u00E8ne demande ; \u00AB Ouvrir \u00BB montre les ambiances, les autres onglets les encha\u00EEnements (CADS, champ f) */
 const PROG_TABS={ouvrir:'des points de d\u00E9part complets (accords, tempo, style, m\u00E9lodie) pour lancer une cue',installer:'des boucles qui tiennent une couleur sous la sc\u00E8ne, \u00E0 r\u00E9p\u00E9ter',monter:'des encha\u00EEnements qui accumulent la tension ou l\u2019ampleur vers un sommet',basculer:'la surprise, la r\u00E9v\u00E9lation : l\u2019accord attendu ne vient pas',suspens:'la phrase reste ouverte, comme une question, avant un changement de plan',conclure:'les fins de phrase, du point final franc \u00E0 la conclusion apais\u00E9e'};
 const progTab=()=>PROG_TABS[PREFS.progTab]?PREFS.progTab:'ouvrir';
@@ -2631,13 +2642,14 @@ function renderMoods(){
   const tn=((keyFlats()?NF:NS)[mod(S.key)]);$('#progHint').textContent=`Ouvrir : ${PROG_TABS.ouvrir}. ${moodCat==='all'?MOODS.length:MOODS.filter(m=>m.cat===moodCat).length} ambiances en ${tn}. \u25B6 \u00E9coute l\u2019ambiance compl\u00E8te, un clic sur un accord le fait entendre. \u00AB Remplacer \u00BB change ta progression par les accords seuls, ou avec la m\u00E9lodie dans le piano roll.`;
   moodCache=[];
   let lastCat='';
-  $('#moods').innerHTML=MOODS.map((m,i)=>{if(moodCat!=='all'&&m.cat!==moodCat)return '';
+  const cf=S.cadFilter==='film'?'all':S.cadFilter;
+  $('#moods').innerHTML=MOODS.map((m,i)=>{if(moodCat!=='all'&&m.cat!==moodCat)return '';if(cf!=='all'){const dia=moodChords(m).every(isDia);if(cf==='mode'?!dia:dia)return '';}
     const head=moodCat==='all'&&m.cat!==lastCat?`<h3 class="mood-cat">${esc(MOOD_CATS.find(c=>c[0]===m.cat)[1])}</h3>`:'';lastCat=m.cat;
     const chs=moodChords(m);moodCache[i]=chs;const keep=S.mode;S.mode=m.mode;
     const pills=chs.map((c,k)=>`<button class="mood-chip" data-mood-ch="${i}:${k}" title="\u00C9couter ${esc(chordName(c))}"><b>${esc(chordName(c))}</b><i>${esc(numeral(c))}</i></button>`).join('');S.mode=keep;const on=moodPrev&&moodPrev.i===i;
     return `${head}<div class="mood${on?' playing':''}"><div class="mood-top"><span class="mood-title"><button class="ic-play mood-play" data-mood-a="hear:${i}" aria-pressed="${on}" aria-label="${on?'Arr\u00EAter':'\u00C9couter'} l\u2019ambiance ${esc(m.n)}" title="${on?'Arr\u00EAter':'\u00C9couter accords et m\u00E9lodie, sans rien changer'}">${PS_ICONS}</button><b>${esc(m.n)}</b></span><span class="mood-meta">${esc(MSHORT[m.mode])} \u00B7 ${m.tempo} BPM \u00B7 ${esc(styleName(m.style))}${m.parts?` \u00B7 ${m.parts.length+1} pistes`:''}</span></div>
       <p>${esc(m.d)}</p><div class="mood-ch">${pills}</div>
-      <div class="mood-use"><span class="lbl">Remplacer</span><div class="seg"><button data-mood-a="rep:${i}" title="Remplace la progression et les r\u00E9glages (tempo, instrument, style)">Accords</button><button data-mood-a="mel:${i}" title="Remplace aussi les notes du piano roll par la m\u00E9lodie propos\u00E9e">Accords + m\u00E9lodie</button></div></div></div>`;}).join('');
+      ${progUse('mood',i,true)}</div>`;}).join('');
 }
 const BULB_OFF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2zm2.85 11.1-.85.6V16h-4v-2.3l-.85-.6a5 5 0 1 1 5.7 0z"/></svg>',BULB_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6v-1.5H9V21zm3-17a6 6 0 0 0-3.5 10.87V17a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-2.13A6 6 0 0 0 12 4zM11 0h2v2.5h-2zM3.5 3.1l1.4-1.4 1.8 1.8-1.4 1.4zM17.3 3.5l1.8-1.8 1.4 1.4-1.8 1.8zM0 10h2.5v2H0zm21.5 0H24v2h-2.5z"/></svg>';
 /* notes des accords allum\u00E9es dans la grille du piano roll : un seul interrupteur pour tous les accords */
@@ -2743,7 +2755,8 @@ function renderInspector(){
   placePop();
 }
 /* \u00C9dition texte : \u00AB Dm Bb:2 F/A - C7 \u00BB */
-function progToText(){return S.prog.map(c=>(c.rest?'-':chordName(c).replace(/\s+/g,''))+(c.beats!==meter()?':'+c.beats:'')).join(' ');}
+function chordsToText(chs){return chs.map(c=>(c.rest?'-':chordName(c).replace(/\s+/g,''))+(c.beats&&c.beats!==meter()?':'+c.beats:'')).join(' ');}
+function progToText(){return chordsToText(S.prog);}
 function parseProgText(txt){
   /* s\u00E9parateurs : espaces, barres, virgules et points-virgules (sauf \u00E0 l'int\u00E9rieur de parenth\u00E8ses : C7(\u266D9,\u266F11)) ; \u00AB Dm (add9) \u00BB = \u00AB Dm(add9) \u00BB */
   let depth=0;const flat=[...txt.replace(/\s+\(/g,'(')].map(ch=>{if(ch==='(')depth++;else if(ch===')')depth=Math.max(0,depth-1);return /[|,;]/.test(ch)&&!depth?' ':ch;}).join('');
@@ -2972,6 +2985,20 @@ const CADS=[
  {n:'Napolitaine',f:'conclure monter',e:'tension emotion',c:'classique',seq:['T','bII:6','V:7','T'],d:'Le \u266DII renvers\u00E9 assombrit l\u2019approche de la dominante : trag\u00E9die, destin, drame romantique.'},
  {n:'Sixte augment\u00E9e',f:'conclure monter',e:'epique emotion',c:'classique',ton:'maj',seq:['T','bVI:all6','T:64','V:7','T'],d:'Le \u266DVI7 sonne comme une sixte augment\u00E9e (allemande) : ses deux notes ext\u00E9rieures s\u2019\u00E9cartent vers l\u2019octave de la dominante. Drame romantique, grand final.'},
  {n:'Sixte augment\u00E9e',f:'suspens monter',e:'tension epique',c:'classique',ton:'min',seq:['i','iv','bVI:all6','V'],d:'Sixte augment\u00E9e allemande vers la dominante : la basse descend d\u2019un demi-ton pendant que la voix haute monte. Tension tragique, destin qui se ferme.'},
+ {n:'Boucle pop',f:'installer',e:'legerete emotion',c:'classique',ton:'maj',seq:['I','V','vi','IV'],d:'Les quatre accords les plus entendus de la pop : l\u00E9ger, positif, \u00E9lan de teen movie ou de pub. Tourne sans fin.'},
+ {n:'Tour de com\u00E9die',f:'installer',e:'legerete',c:'classique',ton:'maj',seq:['I','vi','ii','V'],d:'Le \u00AB tour \u00BB des ann\u00E9es 50 : com\u00E9die, clin d\u2019\u0153il, sitcom, insouciance. La dominante relance toujours.'},
+ {n:'Swing mineur',f:'installer',e:'legerete ailleurs',c:'classique',ton:'min',seq:['i','iv','bVII','bIII'],d:'Encha\u00EEnement par quartes, sans tension : mineur l\u00E9ger et dansant, caf\u00E9, manouche, filature amus\u00E9e.'},
+ {n:'Coup de th\u00E9\u00E2tre',f:'basculer',e:'epique emotion',c:'film',ton:'maj',seq:['I','IV','V','bVI'],d:'La dominante annonce la tonique\u2026 et c\u2019est \u266DVI majeur qui \u00E9clate : r\u00E9v\u00E9lation grandiose, le h\u00E9ros appara\u00EEt.'},
+ {n:'Clin d\u2019\u0153il chromatique',f:'basculer conclure',e:'legerete',c:'classique',ton:'maj',seq:['I','vi','ii','bII:dom7','I'],d:'Substitution tritonique : \u266DII7 glisse d\u2019un demi-ton vers la tonique au lieu de V. Malice, jazz, chute de gag.'},
+ {n:'Bascule orientale',f:'basculer',e:'ailleurs tension',c:'modale',seq:['T','d4','bII','T'],d:'Le \u266DII majeur surgit au-dessus de la tonique : la sc\u00E8ne bascule soudain vers l\u2019Orient, le d\u00E9sert, l\u2019\u00E9trange.'},
+ {n:'Demi-cadence l\u00E9g\u00E8re',f:'suspens',e:'legerete',c:'classique',ton:'maj',seq:['IV','I','ii','V:7'],d:'Petits pas chass\u00E9s qui s\u2019arr\u00EAtent sur la dominante : la blague reste en l\u2019air, suite au prochain plan.'},
+ {n:'Demi-cadence swing',f:'suspens',e:'legerete',c:'classique',ton:'min',seq:['i','bIII','iv','V'],d:'Mineur l\u00E9ger qui s\u2019arr\u00EAte sur la dominante majeure : enqu\u00EAte amus\u00E9e, pas de loup, et ensuite ?'},
+ {n:'Grands espaces',f:'monter suspens',e:'ailleurs epique',c:'modale',ton:'maj',seq:['I','bVII','IV','V:sus4','V'],d:'Le \u266DVII mixolydien ouvre l\u2019horizon, puis la dominante suspendue tend vers l\u2019arriv\u00E9e : western, route, cheval au galop.'},
+ {n:'Ascension lumineuse',f:'monter conclure',e:'merveilleux epique',c:'film',ton:'min',seq:['i','bVI','bVII','I'],d:'Du mineur on monte par \u266DVI et \u266DVII jusqu\u2019\u00E0 la tonique majeure : la lumi\u00E8re perce, \u00E9merveillement, d\u00E9livrance.'},
+ {n:'Escalier',f:'monter conclure',e:'legerete epique',c:'classique',ton:'min',seq:['iv','v','bVI','bVII','i'],d:'La basse monte degr\u00E9 par degr\u00E9 jusqu\u2019\u00E0 la tonique : entrain, aventure l\u00E9g\u00E8re, course joyeuse.'},
+ {n:'Mont\u00E9e orientale',f:'monter suspens',e:'ailleurs tension',c:'modale',ton:'min',seq:['i','bII','bIII','iv','V'],d:'La basse grimpe depuis le demi-ton phrygien jusqu\u2019\u00E0 la dominante : caravane, souk, tension qui monte.'},
+ {n:'Rayon de soleil',f:'basculer',e:'legerete emotion',c:'film',ton:'min',seq:['iv','V:7','bIII'],d:'La dominante se r\u00E9sout sur le relatif majeur au lieu de la tonique : sourire inattendu, le mineur s\u2019\u00E9claire.'},
+ {n:'Phrygienne conclusive',f:'conclure',e:'ailleurs tension',c:'modale',ton:'min',seq:['i','bVI','bII','i'],d:'Fin sur la tonique par le demi-ton descendant \u266DII\u2013i : flamenco, Orient, conclusion grave et lointaine.'},
  {n:'Andalouse',f:'suspens',e:'tension ailleurs',c:'film',ton:'min',seq:['T','bVII','bVI','V'],d:'Basse qui descend par degr\u00E9s jusqu\u2019\u00E0 la dominante : flamenco, fatalit\u00E9, poursuite, western.'},
  {n:'Mixolydienne IV\u2013\u266DVII\u2013I',f:'conclure',e:'epique ailleurs',c:'modale',ton:'maj',seq:['IV','bVII','I'],d:'Arriv\u00E9e sur la tonique sans sensible : large, rock, ancien, aventure \u00E0 ciel ouvert.'},
  {n:'Backdoor',f:'conclure',e:'emotion legerete',c:'film',ton:'maj',seq:['IV','iv','bVII:7','I'],d:'On rentre \u00AB par la porte de derri\u00E8re \u00BB avec \u266DVII7 : chaleureux, nostalgique, un peu jazz.'},
@@ -3001,7 +3028,7 @@ function cadChord(tok){
   else if(/^d[1-7]$/.test(base)){const st=stack(+base[1]-1);c=mk({root:st.root,q:st.q,sev:st.sev,nin:st.nin});}
   else c=chordNum(base);
   if(suf==='7'){c.ext='7';if(qName(c.q)==='maj'&&c.root===7)c.sev=10;}
-  if(suf==='all6'){c.ext='7';c.sev=10;}   /* sixte augment\u00E9e allemande : \u00E9crite comme une 7e de dominante sur \u266DVI */
+  if(suf==='all6'||suf==='dom7'){c.ext='7';c.sev=10;}   /* sixte augment\u00E9e allemande : \u00E9crite comme une 7e de dominante sur \u266DVI */
   if(suf==='sus2'||suf==='sus4')c.ext=suf;
   if(suf==='6')c.inv=1;
   if(suf==='64')c.inv=2;
@@ -3022,15 +3049,16 @@ function renderCads(){
   const el=$('#cads');if(!el)return;const f=S.cadFilter==='film'?'all':S.cadFilter;
   renderProgHead();const pt=progTab();if(pt==='ouvrir')return;
   const tonName=((keyFlats()?NF:NS)[mod(S.key)]);
-  $('#progHint').textContent=`${$('#progTabs [data-pt="'+pt+'"]').textContent} : ${PROG_TABS[pt]}. Calcul\u00E9es en ${tonName} ${MSHORT[S.mode]}. Clic sur un accord : \u00E9coute (r\u00E9glage \u00AB \u00C9coute des accords \u00BB dans les param\u00E8tres) ; + sur un accord : ajout de cet accord ; \u2191 : remplace l\u2019accord s\u00E9lectionn\u00E9 ; + en haut de la carte : ajout de tout l\u2019encha\u00EEnement. Les accords bord\u00E9s de violet sont emprunt\u00E9s hors du mode.`;
+  $('#progHint').textContent=`${$('#progTabs [data-pt="'+pt+'"]').textContent} : ${PROG_TABS[pt]}. Calcul\u00E9es en ${tonName} ${MSHORT[S.mode]}. Clic sur un accord : \u00E9coute (r\u00E9glage \u00AB \u00C9coute des accords \u00BB dans les param\u00E8tres) ; + sur un accord : ajout de cet accord ; \u2191 : remplace l\u2019accord s\u00E9lectionn\u00E9 ; \u25B6 : \u00E9coute ; Remplacer, Ajouter ou Copier (en texte, \u00E0 coller dans l\u2019\u00E9diteur texte du piano roll). Les accords bord\u00E9s de violet sont emprunt\u00E9s hors de la gamme.`;
   document.querySelectorAll('#cadFilter button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cf===f)));
   document.querySelectorAll('#cadLen button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cl===(S.cadLen||0)));
   const list=cadList().filter(c=>c.f.split(' ').includes(pt)&&(moodCat==='all'||c.e.split(' ').includes(moodCat))).filter(c=>f==='all'||(f==='mode'&&!c.emp.length)||(f==='emp'&&c.emp.length)).filter(c=>!S.cadLen||c.chs.length===S.cadLen);
   cadCache=list;
   const card=(c,i)=>`<div class="cad${c.at>=0?' found':''}">
-    <div class="cad-top"><b>${esc(c.n)}</b><span class="cad-right">${c.at>=0?`<span class="badge found">Dans ta progression \u00B7 accords ${c.at+1}\u2013${c.at+c.chs.length}</span>`:c.emp.length?'<span class="badge emp">Emprunt</span>':'<span class="badge mode">Dans le mode</span>'}<button class="chip-add cad-all" data-cad="${i}" aria-label="Ajouter toute la cadence ${esc(c.n)} \u00E0 la progression" title="Ajouter tout l\u2019encha\u00EEnement \u00E0 la progression">+</button></span></div>
+    <div class="cad-top"><span class="mood-title"><button class="ic-play mood-play" data-cad-a="hear:${i}" aria-pressed="false" aria-label="\u00C9couter ${esc(c.n)}" title="\u00C9couter l\u2019encha\u00EEnement, sans rien changer">${PS_ICONS}</button><b>${esc(c.n)}</b></span><span class="cad-right">${c.at>=0?`<span class="badge found">Dans ta progression \u00B7 accords ${c.at+1}\u2013${c.at+c.chs.length}</span>`:c.emp.length?'<span class="badge emp">Emprunt</span>':'<span class="badge mode">Dans la gamme</span>'}</span></div>
     <div class="cad-seq">${c.chs.map((ch,k)=>`${k?'<span class="cad-arrow">\u2192</span>':''}${chip(ch,'',isDia(ch)?'':'emp')}`).join('')}</div>
     <p>${esc(c.d)}</p>
+    ${progUse('cad',i,false)}
   </div>`;
   const GROUPS=[['classique','Classiques','tonales, de la th\u00E9orie'],['modale','Modales','sans sensible, couleur ancienne'],['film','Film','emprunts, m\u00E9diantes, suspensions']];
   const idx=new Map(list.map((c,i)=>[c,i]));
@@ -3042,12 +3070,14 @@ let cadCache=[];
 function auditionAt(c,t,d){const v=voiceChord(c,null);const ins=S.inst==='piano'||S.inst==='harpe'?S.inst:'piano';
   v.forEach(m=>voiceStart(ctx,G.input,ins,m,t,.22).release(t+d));voiceStart(ctx,G.input,'basse',bassOf(c),t,.45).release(t+d);}
 function playSeq(chs){audio();const d=Math.max(.6,spb()*2);let t=ctx.currentTime+.05;chs.forEach((c,k)=>{const dd=k===chs.length-1?d*1.8:d;auditionAt(c,t,dd*.95);t+=dd;});}
-$('#cads').addEventListener('click',e=>{const b=e.target.closest('[data-cad]');if(!b)return;const cd=cadCache[+b.dataset.cad];if(!cd)return;
-  checkpoint();const xs=cd.chs.map((c,k)=>{const x=cloneC(c);const m=meter();x.beats=k===cd.chs.length-1||m!==4?m:2;return x;});
-  const at=S.prog.length?Math.min(S.sel+1,S.prog.length):0;S.prog.splice(at,0,...xs);S.sel=at+xs.length-1;
-  renderProgAreas();playSeq(cd.chs);setStatus(`Cadence ${cd.n.toLowerCase()} ajout\u00E9e \u00E0 la progression`);});
+$('#cads').addEventListener('click',e=>{const b=e.target.closest('[data-cad-a]');if(!b)return;const [a,i]=b.dataset.cadA.split(':');const cd=cadCache[+i];if(!cd)return;
+  if(a==='hear'){stopListening();playSeq(cd.chs);return;}
+  if(a==='copy'){copyChords(cd.chs.map(c=>({...c,beats:meter()})),cd.n);return;}
+  /* une mesure par accord */
+  const xs=cd.chs.map(c=>{const x=cloneC(c);x.beats=meter();return x;});putChords(xs,a==='rep');playSeq(cd.chs);
+  setStatus(`\u00AB ${cd.n} \u00BB ${a==='rep'?'remplace ta progression':'ajout\u00E9 \u00E0 la progression'} (Ctrl+Z pour annuler)`);});
 $('#cadLen').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;S.cadLen=+b.dataset.cl;renderCads();save();});
-$('#cadFilter').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b)return;S.cadFilter=b.dataset.cf;renderCads();save();});
+$('#cadFilter').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b)return;S.cadFilter=b.dataset.cf;renderCads();renderMoods();save();});
 
 /* Grille tonale (Tonnetz) et transformations n\u00E9o-riemanniennes */
 const NRO={
@@ -3454,7 +3484,10 @@ document.addEventListener('click',e=>{
   if(t.id==='restRep'){const c=S.prog[S.sel];if(!c){insert(mk({rest:true,root:0,q:[0,4,7],sev:11,nin:14}));return;}if(c.rest)return;checkpoint();c.rest=true;c.keep=true;renderProgAreas();setStatus(`Accord ${S.sel+1} remplac\u00E9 par un silence (Ctrl+Z pour annuler ; l\u2019accord reste en r\u00E9serve dans sa fen\u00EAtre)`);return;}
   if(t.id==='restBtn'){insert(mk({rest:true,root:0,q:[0,4,7],sev:11,nin:14}));return;}
   if(t.dataset.moodCh){const[i,k]=t.dataset.moodCh.split(':').map(Number);const m=MOODS[i];const c=moodCache[i]&&moodCache[i][k];if(c&&!tapPlayed()){const keep=S.mode;S.mode=m.mode;audition(c);S.mode=keep;}return;}
-  if(t.dataset.moodA){const[a,i]=t.dataset.moodA.split(':');const m=MOODS[+i];if(a==='hear')previewMood(+i);else{stopMoodPreview();applyMood(m,a==='mel');}return;}
+  if(t.dataset.moodA){const[a,i]=t.dataset.moodA.split(':');const m=MOODS[+i];if(a==='hear')previewMood(+i);
+    else if(a==='copy')copyChords(moodChords(m),m.n);
+    else if(a==='add'){stopMoodPreview();const xs=moodChords(m).map(c=>{c.beats=c.beats||meter();c.id=uid++;return c;});putChords(xs,false);setStatus(`Accords de \u00AB ${m.n} \u00BB ajout\u00E9s \u00E0 la progression (Ctrl+Z pour annuler)`);}
+    else{stopMoodPreview();applyMood(m,a==='mel');}return;}
   if(t.dataset.sg!==undefined){const s=suggCache[+t.dataset.sg];if(t.dataset.a==='hear')audition(s.ch);else{const c=mk({...s.ch,id:undefined});c.id=uid++;insert(c);}return;}
   const inPop=!!t.closest('#chordPop');const isDraft=inPop&&!!draft;const c=inPop?popChord():S.prog[S.sel];
   const cp=()=>{if(!isDraft)checkpoint();};const done=()=>{isDraft?renderInspector():renderProgAreas();};
