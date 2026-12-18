@@ -2,7 +2,7 @@
 
 ## Identité
 - Nom : **FOR ACCORD** (majuscules), modules « Film Score » et « Spotting ».
-- Les deux modules partagent polices, couleurs, boutons, pop-overs, interrupteurs. Une maquette d'en-tête commun minimal a été dessinée (canvas « Homogénéisation » sur claude.ai), non implémentée.
+- Les deux modules partagent polices, couleurs, boutons, pop-overs, interrupteurs. Depuis Film Score V 3.07, même mise en page pleine largeur : en-tête en barre collée en haut, marges de 20 px. Une maquette d’en-tête commun minimal (avec passage d’un module à l’autre) a été dessinée (canvas « Homogénéisation » sur claude.ai), non implémentée.
 
 ## Couleurs
 
