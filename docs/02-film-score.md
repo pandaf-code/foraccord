@@ -1,6 +1,6 @@
 # 02 — FOR ACCORD Film Score (`index.html`)
 
-État de référence : **V 2.59 - 12/12/2026**.
+État de référence : **V 3.05 - 18/12/2026**.
 Sous-titre : « Film Score » (remplace l'ancien « Assistant d'harmonie à l'image »).
 
 ## Ce que fait l'appli, bloc par bloc
@@ -17,6 +17,7 @@ L'écran est fait de blocs (panneaux). Certains sont masqués par défaut et s'a
 - Tonalité, mode — majeur (ionien), lydien, mixolydien, dorien, mineur naturel (éolien), mineur harmonique, mineur mélodique, phrygien, locrien, mineur hongrois, lydien dominant, pentatoniques majeure et mineure, gammes japonaises (hirajōshi, iwato, kumoi, yo) — aide « Les modes et leur couleur à l'image » avec la **note caractéristique** de chaque mode.
 - « Depuis la grille : Détecter » (devine la tonalité à partir des notes du piano roll), « Adapter la tonalité ».
 - Gamme affichée, degrés et fonctions (T / SD / D / ★ couleur de film).
+- **Note caractéristique** du mode (`MODE_CHAR`) : ligne bleutée dans le piano roll et trait bleu sur le clavier (V 3.05).
 
 ### Sections (si activées)
 - Le morceau en blocs : intro, couplet, pré-refrain, refrain, pont, solo, interlude, break, outro, thème — chacun avec sa couleur (voir conventions).
@@ -32,7 +33,7 @@ L'écran est fait de blocs (panneaux). Certains sont masqués par défaut et s'a
 - Mesure 3/4 ou 4/4.
 - **Style** (écriture de l'accompagnement) : nappe tenue, accords plaqués, arpège, ostinato, valse… + **éditeur de style** (grille de rôles : Basse, Tierce, Accord… ; anticipation « push » ; vélocités) ; styles perso sauvegardables (`.styles.json`).
 - Instrument des accords : Piano, Cordes, Cuivres, Harpe/célesta, Nappe synthé, Chiptune (carré / triangle). Basse : Auto, Basse ronde, Contrebasse, etc. Voicing : conduite fluide, serré + renversement, ouvert, orchestral. Swing, Pédale de tonique, Réverbération.
-- **Rythme** (batterie, si activée) : motifs Groove + Break, catégories Film (taikos, ostinato d'action, marche, battement de suspense), Pop/rock, Électro, Danses/jazz, Jeu vidéo ; break final, crash d'entrée, volume ; **éditeur de rythme**.
+- **Rythme** (batterie, si activée) : motifs Groove + Break, catégories Film (taikos, ostinato d'action, marche, battement de suspense, et depuis la V 3.05 : roulement de timbales, caisse claire militaire, tic-tac, toms tribaux, pulsation bande-annonce), Pop/rock, Électro, Danses/jazz, Jeu vidéo ; break final, crash d'entrée, volume ; **éditeur de rythme**.
 
 ### Progression et piano roll
 - Ligne **Accords** : sélectionner, écouter, glisser, changer la durée, menu `⋯` (nom, enrichissement, couleur, basse, durée, silence), `+` entre deux accords, mesures vides, édition **en texte** (crayon : `Dm:2 G7 C`, notation anglaise ou française, silences `-`).
@@ -46,8 +47,7 @@ L'écran est fait de blocs (panneaux). Certains sont masqués par défaut et s'a
 - **Et ensuite ?** : propositions d'accord suivant, avec le rapport (cadence, médiante, emprunt…).
 - **Cycle des quintes** (trait de la progression, rond blanc = premier accord).
 - **Grille tonale (Tonnetz)** : triangles = accords, transformations néo-riemanniennes (P, R, L, S, N, H), centrage tonalité / accord en cours.
-- **Cadences** : parfaite, plagale, demi-cadence, rompue, modales, **Film** ; filtre par nombre d'accords ; repère si la cadence est déjà dans la progression.
-- **Ambiances** : points de départ (progression + réglages + mélodie proposée) par catégorie ; écoute, « Remplacer : Accords / Accords + mélodie ».
+- **Progressions** (V 3.05, réunit les anciens blocs Cadences et Ambiances) : onglets selon ce que la scène demande — **Ouvrir** (les ambiances : progression + réglages + mélodie proposée ; « Remplacer : Accords / Accords + mélodie »), **Installer** (boucles), **Faire monter**, **Basculer**, **Laisser en suspens**, **Conclure** (enchaînements de `CADS`, champ `f`, plusieurs onglets possibles). Filtre **Émotion** commun (champ `e` des CADS = clés de `MOOD_CATS`), filtres Couleur (dans le mode / emprunts) et nombre d'accords ; repère si l'enchaînement est déjà dans la progression. Onglet retenu dans `PREFS.progTab` ; `PREFS.hide.prog` repris de `cad`/`moods`.
 
 ### Sauvegarde, import, export
 - **Projet** : nom (sert aussi aux fichiers exportés).
@@ -125,3 +125,8 @@ Mini-claviers (gamme, transitions, piano roll) — variables `--mk-*` depuis la 
 | `--mk-gain` / `--mk-gain-ton` / `--mk-gain-b` | note ajoutée | `#DDF1E4` / `#9FD9B5` / `#2F7F55` | `#BFE3CC` / `#86CBA0` / `#3F9A69` |
 | `--mk-lost` / `--mk-lost-ton` / `--mk-lost-b` | note perdue | `#F3E6D2` / `#E6C99F` / `#8A6D3B` | `#E5D3B5` / `#D3B07E` / `#A3804A` |
 | `--mk-down` | touche enfoncée | `#4DB6E6` | `#5EC3F0` |
+
+
+## Batterie : rangées spéciales (V 3.05)
+- `tm` / `tq` : timbales accordées sur la tonique / la quinte de la section (`drumNote`), jouées par le synthé de timbales des Percussions d'orchestre ; à l'export MIDI du morceau, piste « Timbales » (canal 16, GM Timpani) en notes réelles.
+- `wh` / `wl` : wood-blocks aigu / grave (GM 76 / 77), avec leur propre son.
