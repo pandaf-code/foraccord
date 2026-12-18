@@ -7,6 +7,14 @@
 - Réajustement de tempo : éventuellement ×3/2, ×2/3, ou adaptation des styles/rythmes pour garder le même groove en temps réel.
 - Connexion par compte Google (évoquée).
 - Version mobile (reportée).
+- Propositions du 18/12/2026 (compétence « music-composition ») :
+  - **Transformer le thème** (leitmotiv) et **Réharmoniser un passage** : retenues par l'utilisateur, plan présenté, **attendent son OK** avant d'être codées.
+  - Plus de modulations dans les Transitions (enharmonique, modale, marche, montée d'un demi-ton, retour).
+  - Courbe d'énergie / densité sous les tuiles du morceau.
+  - Relecture de la conduite des voix (quintes parallèles, sensible…), présentée comme des couleurs.
+  - Contre-chant automatique sur une nouvelle piste.
+  - Styles / Rythmes : break toutes les 4 ou 8 mesures ; niveaux « calme / plein » ; styles pizzicato, pédale seule, ostinato minimaliste, coups d'orchestre ; doublon « Battement de cœur » (style et rythme).
+  - Pédagogie : récit de la progression, écoute comparée A/B des cadences, mini-exercices pour la master class.
 
 ## Spotting
 - Recalage : **comparaison A/B** ancienne / nouvelle vidéo ; **recalage automatique** par import des EDL des deux montages.
