@@ -326,6 +326,7 @@ table.wt{width:100%;border-collapse:collapse;font-size:13px}
   <button role="menuitem" data-act="openJson">Ouvrir un JSON&#x2026;</button>
   <hr>
   <button role="menuitem" data-act="edl">Exporter les marqueurs pour DaVinci Resolve (.edl)</button>
+  <button role="menuitem" data-act="fcpxml">Exporter le placement des musiques pour DaVinci Resolve (.fcpxml)</button>
   <button role="menuitem" data-act="csv">Exporter la liste des cues (.csv)</button>
   <button role="menuitem" data-act="mp3">Exporter la musique du film (.mp3)</button>
   <hr>
@@ -1026,6 +1027,22 @@ async function exportCsv(){const q=v=>{v=String(v??'');return /[;"\n]/.test(v)?'
   const rows=[['Cue','Titre','In','Out','Dur\u00E9e','Sc\u00E8ne','Th\u00E8me','Avancement','Intention','Rep\u00E8res de synchro']];
   sortedCues().forEach(c=>{const si=sceneIdx(c.in),t=themeOf(c);rows.push([c.num,cueTitle(c),tcOf(c.in),tcOf(c.out),dur(c.out-c.in),scenesOf(c).map(i=>`${i+1} ${sceneName(i)}`).join(' / '),t?t.name:'',STATUS[c.status],c.intent,marksIn(c.in,c.out).map(x=>tcOf(x.t)+' '+x.text).join(' | ')]);});
   if(await download(slug(D.film.title)+'-cues.csv','\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'),'text/csv'))toast('Liste des cues export\u00E9e (.csv)');}
+/* export FCPXML : une timeline Resolve avec un clip audio par cue, nomm\u00E9 d'apr\u00E8s son num\u00E9ro (2M3.WAV), sans les fichiers : Resolve les relie par leur nom */
+const FCPR={'23.976':[1001,24000,'2398'],'24':[1,24,'24'],'25':[1,25,'25'],'29.97':[1001,30000,'2997'],'30':[1,30,'30']};
+const cueFile=c=>(String(c.num||'').trim().replace(/[\\/:*?"<>|\r\n]+/g,'-')||'Cue')+'.WAV';
+async function exportFcpxml(){const cs=sortedCues().filter(c=>c.out>c.in);if(!cs.length)return toast('Aucune cue \u00E0 exporter');
+  const [rn,rd,fn]=FCPR[D.film.fps],fr=fpsR(),R=n=>n?`${n*rn}/${rd}s`:'0s',x=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const fi=t=>Math.round(t*fr),s0=startF()+fi(T0()),len=Math.max(1,fi(T1())-fi(T0()));
+  const assets=new Map(),lanes=[],clips=[];
+  cs.forEach(c=>{let a=fi(c.in),b=fi(c.out),st=0;
+    if(c.audio){const o=fi(c.audio.off);if(o>0)st=o;else a=Math.min(b-1,a-o);}if(b<=a)return;
+    const name=cueFile(c),need=st+b-a;if(!assets.has(name))assets.set(name,{id:'r'+(assets.size+2),dur:need});else assets.get(name).dur=Math.max(assets.get(name).dur,need);
+    let l=lanes.findIndex(e=>e<=a);if(l<0){l=lanes.length;lanes.push(0);}lanes[l]=b;
+    clips.push(`        <asset-clip ref="${assets.get(name).id}" lane="${-(l+1)}" offset="${R(startF()+a)}" name="${x(name)}" start="${R(st)}" duration="${R(b-a)}" audioRole="music">\n          <note>${x(`${c.num} ${cueTitle(c)}`.trim())}</note>\n        </asset-clip>`);});
+  const res=[...assets].map(([n,a])=>`    <asset id="${a.id}" name="${x(n)}" start="0s" duration="${R(a.dur)}" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000" src="file:///${encodeURIComponent(n)}"/>`).join('\n');
+  const t=x(D.film.title||'Film');
+  const out=`<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE fcpxml>\n<fcpxml version="1.8">\n  <resources>\n    <format id="r1" name="FFVideoFormat1080p${fn}" frameDuration="${R(1)}" width="1920" height="1080"/>\n${res}\n  </resources>\n  <library>\n    <event name="${t}">\n      <project name="${t} - Musiques">\n        <sequence format="r1" duration="${R(len)}" tcStart="${R(s0)}" tcFormat="NDF" audioLayout="stereo" audioRate="48k">\n          <spine>\n            <gap name="Musiques" offset="${R(s0)}" start="${R(s0)}" duration="${R(len)}">\n${clips.map(s=>'      '+s.replace(/\n/g,'\n      ')).join('\n')}\n            </gap>\n          </spine>\n        </sequence>\n      </project>\n    </event>\n  </library>\n</fcpxml>\n`;
+  if(await download(slug(D.film.title)+'-musiques.fcpxml',out,'application/xml'))toast(`Placement de ${clips.length} cue${clips.length>1?'s':''} export\u00E9 (.fcpxml) : dans Resolve, Fichier \u203A Importer \u203A Timeline`);}
 /* export MP3 de la musique du film : toutes les cues (MP3 et accords) \u00E0 leur place, du d\u00E9but \u00E0 la fin de la timeline */
 /* LAME retarde le son de 1105 \u00E9chantillons (mesur\u00E9) : on les retire au d\u00E9but pour rester synchro avec l'image */
 const MP3SKIP=1105;
@@ -1255,7 +1272,7 @@ $('#btnFile').onclick=e=>{const m=$('#fileMenu');if(!m.hidden)return closeMenu()
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.swc'))document.querySelectorAll('.sw-pop').forEach(x=>x.hidden=true);if(!$('#fileMenu').hidden&&!e.target.closest('#fileMenu,#btnFile'))closeMenu();});
 $('#fileMenu').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;closeMenu();const a=b.dataset.act;
   if(a==='onSave')onSave();else if(a==='onLink')onCopyLink();else if(a==='onPull')onPull();else if(a==='onRevert')onRevert();
-  else if(a==='saveJson')exportJson();else if(a==='openJson')$('#jsonFile').click();else if(a==='edl')exportEdl();else if(a==='csv')exportCsv();else if(a==='mp3')exportMp3();
+  else if(a==='saveJson')exportJson();else if(a==='openJson')$('#jsonFile').click();else if(a==='edl')exportEdl();else if(a==='csv')exportCsv();else if(a==='fcpxml')exportFcpxml();else if(a==='mp3')exportMp3();
   else if(a==='new'){if(D.cues.length||D.scenes.length>1)openDlg('#dlgNew');else newFilm();}});
 function newFilm(){checkpoint();D=blank();uid=2;onDetach();afterLoad(true);openFilm();}
 $('#newOk').onclick=()=>{closeDlg($('#dlgNew'));newFilm();};
