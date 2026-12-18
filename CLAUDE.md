@@ -31,6 +31,7 @@
 | `api/api.php`, `api/config.php` | Comptes et projets en ligne de Film Score — **sur le serveur OVH seulement**, pas dans ce dossier ; `config.php` contient les identifiants, saisis par l'utilisateur lui-même |
 | `confidentialite.html` | Page de confidentialité (rédigée par l'utilisateur sous Word) |
 | `docs/` | Dossier de référence (voir `LISEZMOI.md`) : 01 philosophie, 02 Film Score, 03 Spotting, 04 conventions, 05 serveur, 06 historique, 07 feuille de route, 08 méthode |
+| `.claude/skills/music-composition/` | Skill de composition (théorie, harmonie, orchestration, musique de film…) repris de github.com/SJY051/music-composition (CC BY 4.0, voir `SOURCE.md`). À consulter pour les questions musicales ; non mis en ligne sur OVH |
 
 ## Règles impératives
 
