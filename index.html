@@ -130,6 +130,9 @@ input[type=range]{accent-color:var(--accent);width:110px;height:34px;margin:0}
 /* Zone principale */
 .main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:stretch}
 .main>.side>.panel,.main>.work>.panel{height:100%;align-content:start}
+.main{grid-template-columns:300px minmax(0,1fr) minmax(300px,24%)}
+.main>.next-panel{align-content:start}
+@media (min-width:921px) and (max-width:1500px){.main{grid-template-columns:300px minmax(0,1fr)}.main>.next-panel{grid-column:1/-1}}
 @media (max-width:920px){.main{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:12px;min-width:0}
 .panel h2{font-family:var(--f-display);font-weight:700;font-size:16px;margin:0;text-wrap:balance}
@@ -360,7 +363,6 @@ body.is-playing .lane-chord.sel:not(.now){background:var(--surface-2)}
   .set-anchor .set-pop{position:fixed;top:max(12px,env(safe-area-inset-top,0px))!important;bottom:auto!important;left:12px!important;right:12px!important;width:auto;max-width:600px;margin:0 auto!important;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px))}
   .set-grid,#setPanels{grid-template-columns:1fr}}
 .panel-off{display:none!important}
-.main.one-col{grid-template-columns:minmax(0,1fr)}
 .no-multi #tracks{display:none!important}
 .no-secs #secBlocks,.no-secs .secs-hint,.no-secs .secs-head>.field,.no-secs #tempoLock,.no-secs #meterLock{display:none!important}
 .secs .secs-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px}
@@ -1000,15 +1002,9 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
     <div id="rollReadout"></div>
   </section>
 
-  <section class="panel next-panel" data-panel="next">
-    <h2 class="h-help">Et ensuite ? <button class="help-btn" data-help="nextHelpPop" aria-label="Aide : et ensuite" title="Aide th&#xE9;orique">?</button></h2>
-    <p class="hint" id="suggHint"></p>
-    <div class="sugg" id="sugg"></div>
-  </section>
-
-  <div class="main">
+  <div class="main" data-panel="harm">
     <aside class="side">
-      <section class="panel circle" data-panel="circle">
+      <section class="panel circle">
         <h2 class="h-help">Cycle des quintes <button class="help-btn" data-help="circHelpPop" aria-label="Aide du cycle des quintes" title="Aide">?</button></h2>
         <div id="circle"></div>
         <div class="tray" data-tray="circle"></div>
@@ -1016,12 +1012,17 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
     </aside>
 
     <div class="work">
-      <section class="panel scale-panel" data-panel="scale">
+      <section class="panel scale-panel">
         <div class="roll-head"><div><h2 class="h-help">Accords de la gamme <button class="help-btn" data-help="scaleHelpPop" aria-label="Aide : accords de la gamme" title="Aide th&#xE9;orique">?</button></h2><p class="hint" id="sgHint" style="margin:2px 0 0">Clic : &#xE9;coute (r&#xE9;glage &#xAB; &#xC9;coute des accords &#xBB; dans les param&#xE8;tres) &#xB7; + : ajout &#xB7; &#x2191; : remplace l&#x2019;accord s&#xE9;lectionn&#xE9;.</p>
         <div class="legend" style="margin-top:4px"><span class="pill fn-T">T</span>tonique <span class="pill fn-SD">SD</span>sous-dom. <span class="pill fn-D">D</span>dominante <span class="pill fn-C">&#x2605;</span>couleur</div></div></div>
         <div class="sgr-wrap"><div class="sgr" id="scaleGrid"></div></div>
       </section>
     </div>
+    <section class="panel next-panel">
+      <h2 class="h-help">Et ensuite ? <button class="help-btn" data-help="nextHelpPop" aria-label="Aide : et ensuite" title="Aide th&#xE9;orique">?</button></h2>
+      <p class="hint" id="suggHint"></p>
+      <div class="sugg" id="sugg"></div>
+    </section>
   </div>
 
 
@@ -1086,7 +1087,7 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
     <p class="hint" id="dlNote" hidden>Les boutons d&#x2019;export n&#x2019;apparaissent pas ici : le t&#xE9;l&#xE9;chargement n&#x2019;est pas disponible dans cette vue.</p>
   </section>
 
-  <footer class="app-ver" id="appVer">V 3.07 - 18/12/2026</footer>
+  <footer class="app-ver" id="appVer">V 3.08 - 18/12/2026</footer>
 </div>
 
 <div class="toast" id="status" role="status" aria-live="polite"></div>
@@ -4630,10 +4631,12 @@ window.addEventListener('blur',()=>secPvStop());
 $('#playScope').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const was=playing;if(playing)stop();S.playScope=b.dataset.v;renderSections();save();
   setStatus(S.playScope==='song'?'Lecture : morceau entier (blocs encha\u00EEn\u00E9s, chacun avec sa tonalit\u00E9, son style et son tempo)':'Lecture : section \u00E9dit\u00E9e');if(was)play();});
 /* ---------- Param\u00E8tres g\u00E9n\u00E9raux (pr\u00E9f\u00E9rences de l'appli, hors projet) ---------- */
-const PANELS=[['next','Et ensuite ?'],['circle','Cycle des quintes'],['scale','Accords de la gamme'],['tonnetz','Grille tonale'],['prog','Progressions'],['export','Sauvegarde, import et export']];
-const PREFS=Object.assign({theme:'auto',useSections:false,multiTrack:false,drums:false,hide:{next:true,circle:true,scale:true,tonnetz:true,prog:true,export:true}},(()=>{try{return JSON.parse(localStorage.getItem('aai-prefs')||'{}');}catch(e){return {};}})());
+const PANELS=[['harm','Accords de la gamme'],['tonnetz','Grille tonale'],['prog','Progressions'],['export','Sauvegarde, import et export']];
+const PREFS=Object.assign({theme:'auto',useSections:false,multiTrack:false,drums:false,hide:{harm:true,tonnetz:true,prog:true,export:true}},(()=>{try{return JSON.parse(localStorage.getItem('aai-prefs')||'{}');}catch(e){return {};}})());
 PREFS.hide=PREFS.hide||{};if(!('export' in PREFS.hide))PREFS.hide.export=true;
 /* V 3.05 : Cadences et Ambiances r\u00E9unies dans le bloc Progressions, affich\u00E9 si l'un des deux l'\u00E9tait */
+/* V 3.08 : Cycle des quintes, Accords de la gamme et Et ensuite ? r\u00E9unis sous un seul r\u00E9glage, affich\u00E9 si l'un des trois l'\u00E9tait */
+if(!('harm' in PREFS.hide))PREFS.hide.harm=!(PREFS.hide.next===false||PREFS.hide.circle===false||PREFS.hide.scale===false);
 if(!('prog' in PREFS.hide))PREFS.hide.prog=!(PREFS.hide.cad===false||PREFS.hide.moods===false);
 const savePrefs=()=>{if(LISTEN_TOK)return;try{localStorage.setItem('aai-prefs',JSON.stringify(PREFS));}catch(e){}syncMark();};
 function applyPrefs(){syncExpFmt();{const th=PREFS.theme==='light'||PREFS.theme==='dark'?PREFS.theme:null;if(th)document.documentElement.setAttribute('data-theme',th);else document.documentElement.removeAttribute('data-theme');
@@ -4647,8 +4650,6 @@ function applyPrefs(){syncExpFmt();{const th=PREFS.theme==='light'||PREFS.theme=
   document.body.classList.toggle('no-multi',!PREFS.multiTrack);{const m=document.getElementById('setMulti');if(m)m.checked=!!PREFS.multiTrack;}
   if(!PREFS.multiTrack&&S.curTrack){S.curTrack=0;if(typeof SEL!=='undefined')SEL.clear();if(window.SEC_READY)renderRoll();}
   const H=PREFS.hide||{};PANELS.forEach(([k])=>document.querySelectorAll(`[data-panel="${k}"]`).forEach(el=>el.classList.toggle('panel-off',!!H[k])));
-  const side=document.querySelector('.main .side'),work=document.querySelector('.main .work'),main=document.querySelector('.main');
-  if(main){side.classList.toggle('panel-off',!!H.circle);work.classList.toggle('panel-off',!!H.scale);main.classList.toggle('panel-off',!!H.circle&&!!H.scale);main.classList.toggle('one-col',!!H.circle!==!!H.scale);}
   const sp=document.getElementById('setPanels');if(sp&&!sp.childElementCount)sp.innerHTML=PANELS.map(([k,n])=>`<label class="set-row"><span><b>${n}</b></span><input type="checkbox" role="switch" data-panel-tog="${k}"></label>`).join('');
   document.querySelectorAll('[data-panel-tog]').forEach(c=>c.checked=!H[c.dataset.panelTog]);}
 /* la fen\u00EAtre des param\u00E8tres est rang\u00E9e dans le m\u00EAme conteneur que le bouton \u2699 : positionn\u00E9e en CSS juste dessous, align\u00E9e \u00E0 droite */
@@ -4658,7 +4659,7 @@ $('#setBtn').addEventListener('click',e=>{const p=$('#setPop');if(!p.hidden){p.h
 $('#setPop').addEventListener('click',e=>{if(e.target.closest('[data-set-close]'))$('#setPop').hidden=true;});
 regPop('setPop',{keep:'#setBtn'});
 $('#setPop').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.panelTog;if(!k)return;PREFS.hide=PREFS.hide||{};PREFS.hide[k]=!e.target.checked;savePrefs();applyPrefs();
-  if(e.target.checked){if(k==='circle')renderCircle();if(k==='tonnetz')renderTonnetz();}});
+  if(e.target.checked){if(k==='harm')renderCircle();if(k==='tonnetz')renderTonnetz();}});
 document.getElementById('moodCats').addEventListener('click',e=>{const b=e.target.closest('[data-mood-cat]');if(!b)return;moodCat=b.dataset.moodCat;renderMoods();renderCads();});
 document.getElementById('progTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;PREFS.progTab=b.dataset.pt;if(b.dataset.pt!=='ouvrir'&&moodCat==='jeu')moodCat='all';savePrefs();renderMoods();renderCads();});
 $('#setTheme').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;PREFS.theme=b.dataset.v;savePrefs();applyPrefs();});
