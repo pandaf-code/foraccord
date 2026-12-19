@@ -10,6 +10,7 @@ Découper le film en scènes, placer les cues (In/Out), leur donner un thème, u
 - **Timeline en haut** : règle, bande « Com. » (commentaires et repères), bande « Scènes », bande « Cues ». Étiquettes simples non cliquables (colonne de 54 px). Zoom au curseur bleu.
 - **Vidéo à gauche** (50 % de l'écran par défaut), commentaires affichés dessous pendant 5 s.
 - **Transport** : lecture, **×1 / ×2**, timecode, puis à droite le mélange (icône couper la musique, volume musique, icône film, volume vidéo).
+- **Vidéo en grand** (bouton plein écran à droite du transport, ou touche **F**) : plein écran du navigateur, fond noir, vidéo la plus grande possible, une **mini-timeline** (cues aux couleurs des thèmes avec leur numéro, coupes de scènes, repères, tête de lecture ; clic ou glisser pour se déplacer) et le transport. Sortie : même bouton, **F** ou **Échap**. Si le navigateur refuse le plein écran (aperçu intégré), le mode remplit quand même la fenêtre.
 - **Panneau de droite à onglets** : **Scènes | Cues | Commentaires** (Tab pour passer de l'un à l'autre). La liste défile dans le bloc : timeline et vidéo restent visibles. On édite soit les scènes, soit les cues, jamais les deux à la fois (`paneGuard`).
 - Détails ouverts **dans le panneau** (pas en pop-up), avec une **flèche retour** identique pour scènes, cues et commentaires.
 - Aide : bouton `?` à droite de « Fichier », ou touche `?`.
@@ -63,7 +64,7 @@ Titre, lien YouTube, cadence (23,976 / 24 / 25 / 29,97 NDF / 30), départ du tim
 - Au rechargement, la vidéo reste en **pause** (correctif de la lecture automatique — à confirmer sur lpplus.fr).
 
 ## Raccourcis
-Espace lecture/pause · ← → 1 s · Maj+← → 1 image · Tab onglet suivant · I / O début/fin de cue · S couper une scène (ou placer un début pendant un recalage) · R repère · M couper la musique · Ctrl+S enregistrer en ligne · Ctrl+Z / Ctrl+Maj+Z · ? aide · Échap fermer/revenir · Alt en glissant : sans aimant.
+Espace lecture/pause · ← → 1 s · Maj+← → 1 image · Tab onglet suivant · I / O début/fin de cue · S couper une scène (ou placer un début pendant un recalage) · R repère · M couper la musique · F vidéo en grand · Ctrl+S enregistrer en ligne · Ctrl+Z / Ctrl+Maj+Z · ? aide · Échap fermer/revenir · Alt en glissant : sans aimant.
 
 ## Modèle de données (JSON `for-accord-spotting`, version 1)
 ```
