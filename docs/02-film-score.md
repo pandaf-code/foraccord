@@ -1,6 +1,6 @@
 # 02 — FOR ACCORD Film Score (`index.html`)
 
-État de référence : **V 3.08 - 18/12/2026**.
+État de référence : **V 3.09 - 20/12/2026**.
 Sous-titre : « Film Score » (remplace l'ancien « Assistant d'harmonie à l'image »).
 
 ## Ce que fait l'appli, bloc par bloc
@@ -8,8 +8,9 @@ Sous-titre : « Film Score » (remplace l'ancien « Assistant d'harmonie à l'im
 L'écran est fait de blocs (panneaux). Certains sont masqués par défaut et s'affichent dans **Paramètres ⚙ → Blocs affichés**. Les fonctions avancées s'activent dans **Paramètres → Fonctions** : Sections, Analyse des accords, Multi-pistes (6 max), Batterie.
 
 ### En-tête et transport
-- Logo FOR ACCORD + « Film Score », boutons **Nouveau**, **Démo**.
-- Timecode `00:00:00:00`, position « Mes 1 · temps 1 · 24 i/s ».
+- Même disposition que Spotting (V 3.09) : logo FOR ACCORD + « Film Score », puis le **nom du projet** (modifiable, le même que « Nom du projet » du bloc Sauvegarde), dessous les indications principales (durée, nombre de sections, tonalité et mode, tempo, mesure) et l'état de la sauvegarde (navigateur, compte, projet en ligne).
+- Menu **Projet ▾** : Nouveau, Charger la démo.
+- **Tuile de lecture** à droite du bloc Tonalité et mode : lecture, boucle, timecode `00:00:00:00`, position « Mes 1 · temps 1 · 24 i/s » et durée de ce que joue la lecture (« Morceau » ou « Section »).
 - **Partager** (lien d'écoute) et **Se connecter** (compte en ligne) : n'apparaissent que si le serveur répond.
 - `?` : aide de bienvenue et raccourcis.
 

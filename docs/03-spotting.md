@@ -13,7 +13,8 @@ Découper le film en scènes, placer les cues (In/Out), leur donner un thème, u
 - **Vidéo en grand** (bouton plein écran à droite du transport, ou touche **F**) : plein écran du navigateur, fond noir, vidéo la plus grande possible, une **mini-timeline** (cues aux couleurs des thèmes avec leur numéro, coupes de scènes, repères, tête de lecture ; clic ou glisser pour se déplacer) et le transport. Sortie : même bouton, **F** ou **Échap**. Si le navigateur refuse le plein écran (aperçu intégré), le mode remplit quand même la fenêtre.
 - **Panneau de droite à onglets** : **Scènes | Cues | Commentaires** (Tab pour passer de l'un à l'autre). La liste défile dans le bloc : timeline et vidéo restent visibles. On édite soit les scènes, soit les cues, jamais les deux à la fois (`paneGuard`).
 - Détails ouverts **dans le panneau** (pas en pop-up), avec une **flèche retour** identique pour scènes, cues et commentaires.
-- Aide : bouton `?` à droite de « Fichier », ou touche `?`.
+- En-tête : menu **Projet ▾** (depuis le 20/12/2026, ex-« Fichier ») qui contient aussi **Thèmes…** et **Réglages du film…** en tête de liste.
+- Aide : bouton `?` à droite de « Projet », ou touche `?`.
 
 ## Scènes
 - Liste et détail ; coupes déplaçables à la souris sur la timeline (séparateur discret : petit rond bleu transparent), début et fin, renommage.
@@ -49,17 +50,17 @@ Découper le film en scènes, placer les cues (In/Out), leur donner un thème, u
 ## Réglages du film
 Titre, lien YouTube, cadence (23,976 / 24 / 25 / 29,97 NDF / 30), départ du timecode (01:00:00:00 par défaut), pré-roll / post-roll, verrouillage de la numérotation.
 
-## Fichier, exports, enregistrement en ligne
+## Menu Projet : exports, enregistrement en ligne
 - Sauvegarde automatique dans le navigateur (`fa-spotting-v1`), export / import JSON.
 - Exports : marqueurs **EDL pour DaVinci Resolve** (repères), liste **CSV**.
-- Export **placement des musiques pour DaVinci Resolve** (`.fcpxml`, FCPXML 1.8, menu Fichier) : une timeline avec un clip audio par cue, nommé d'après le numéro (`2M3.WAV`), sans les fichiers ; Resolve les relie par leur nom (fichiers déjà dans le Media Pool, ou « Relink »). Cadence et timecode de départ du film ; cues qui se chevauchent sur des pistes différentes ; si un MP3 est associé, son décalage « Début du MP3 à l'In » est repris. Le titre de la cue est dans la note du clip.
-- Export **MP3 de la musique du film** (menu Fichier) : toutes les cues (MP3 + progressions d'accords) mixées à leur place sur toute la timeline (avant/après compris), 48 kHz, 320 kbit/s, rendu hors ligne (`OfflineAudioContext`) puis encodage par **lamejs 1.2.1** (LGPL, intégré dans `spotting.html` en `<script type="text/plain" id="lameSrc">`, exécuté dans un Worker). Le retard de l'encodeur (1105 échantillons) est retiré pour que le fichier soit synchro à l'image ; le toast indique le timecode de départ. Exception assumée à la règle « aucune bibliothèque » (choix de l'utilisateur, 14/12/2026). Les MP3 absents du navigateur sont ignorés et signalés.
-- **Enregistrement en ligne** (`api/spot.php`) : Fichier → Enregistrer (ou Ctrl+S) envoie le projet sur le serveur avec un code ; l'URL devient `?p=CODE`, à partager. Pas d'enregistrement automatique en ligne : il faut enregistrer.
+- Export **placement des musiques pour DaVinci Resolve** (`.fcpxml`, FCPXML 1.8, menu Projet) : une timeline avec un clip audio par cue, nommé d'après le numéro (`2M3.WAV`), sans les fichiers ; Resolve les relie par leur nom (fichiers déjà dans le Media Pool, ou « Relink »). Cadence et timecode de départ du film ; cues qui se chevauchent sur des pistes différentes ; si un MP3 est associé, son décalage « Début du MP3 à l'In » est repris. Le titre de la cue est dans la note du clip.
+- Export **MP3 de la musique du film** (menu Projet) : toutes les cues (MP3 + progressions d'accords) mixées à leur place sur toute la timeline (avant/après compris), 48 kHz, 320 kbit/s, rendu hors ligne (`OfflineAudioContext`) puis encodage par **lamejs 1.2.1** (LGPL, intégré dans `spotting.html` en `<script type="text/plain" id="lameSrc">`, exécuté dans un Worker). Le retard de l'encodeur (1105 échantillons) est retiré pour que le fichier soit synchro à l'image ; le toast indique le timecode de départ. Exception assumée à la règle « aucune bibliothèque » (choix de l'utilisateur, 14/12/2026). Les MP3 absents du navigateur sont ignorés et signalés.
+- **Enregistrement en ligne** (`api/spot.php`) : Projet → Enregistrer en ligne (ou Ctrl+S) envoie le projet sur le serveur avec un code ; l'URL devient `?p=CODE`, à partager. Pas d'enregistrement automatique en ligne : il faut enregistrer.
   - **Toute personne qui a le lien peut enregistrer sur le même projet.**
   - Chaque enregistrement crée une **révision** (la précédente est gardée en `.prev.json`).
   - Indicateur sous le titre : « Enregistré · ta version : rév. N du … » ou, en orange, « Modifications non enregistrées · … » ; « rév. M en ligne (heure) : fusionner » si quelqu'un a enregistré depuis.
   - **Fusion à trois voies** (`merge3(base, mine, theirs)`) par élément (id) puis par champ : ce que l'autre a changé est récupéré, ce que j'ai changé est gardé ; même champ modifié des deux côtés → **ma version gardée** (conflit compté) ; supprimé d'un côté et modifié de l'autre → conservé ; ajouts des deux côtés gardés. Ctrl+Z annule la fusion.
-  - Vérification toutes les 60 s et au retour sur l'onglet ; Fichier → « Récupérer et fusionner la version en ligne » / « Revenir à la version en ligne (abandonner mes changements) » ; avertissement en quittant la page avec des changements non enregistrés.
+  - Vérification toutes les 60 s et au retour sur l'onglet ; Projet → « Récupérer et fusionner la version en ligne » / « Revenir à la version en ligne (abandonner mes changements) » ; avertissement en quittant la page avec des changements non enregistrés.
   - Les MP3 ne sont pas envoyés (restent dans le navigateur).
 - Au rechargement, la vidéo reste en **pause** (correctif de la lecture automatique — à confirmer sur lpplus.fr).
 
