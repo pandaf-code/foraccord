@@ -325,13 +325,14 @@ table.wt{width:100%;border-collapse:collapse;font-size:13px}
   <div class="brand"><b>FOR ACCORD</b><span>Spotting</span></div>
   <div class="film"><input type="text" id="filmTitle" aria-label="Titre du film" spellcheck="false"><span id="filmMeta"></span><span id="onState" class="on-state" hidden></span></div>
   <div class="hdr-acts">
-    <button class="btn" id="btnThemes">Th&#xE8;mes</button>
-    <button class="btn" id="btnFilm">R&#xE9;glages du film</button>
-    <button class="btn" id="btnFile" aria-haspopup="menu" aria-expanded="false">Fichier &#x25BE;</button>
+    <button class="btn" id="btnFile" aria-haspopup="menu" aria-expanded="false">Projet &#x25BE;</button>
     <button class="btn icon" id="btnHelp" aria-label="Raccourcis clavier" title="Raccourcis clavier" style="width:36px;border-radius:50%;font-weight:700">?</button>
   </div>
 </header>
 <div class="card menu" id="fileMenu" role="menu" hidden>
+  <button role="menuitem" data-act="themes">Th&#xE8;mes&#x2026;</button>
+  <button role="menuitem" data-act="film">R&#xE9;glages du film&#x2026;</button>
+  <hr>
   <button role="menuitem" data-act="onSave">Enregistrer en ligne <kbd>Ctrl S</kbd></button>
   <button role="menuitem" data-act="onLink">Copier le lien de partage</button>
   <button role="menuitem" data-act="onPull">R&#xE9;cup&#xE9;rer et fusionner la version en ligne</button>
@@ -821,7 +822,7 @@ async function onSave(){if(RC)return toast('Termine le recalage avant d\u2019enr
     for(let tries=0;tries<4;tries++){
       const body={data:D};if(ON.code){body.code=ON.code;body.baseRev=ON.rev;}
       const {net,status,j}=await onReq({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-      if(net)return toast('Serveur injoignable : enregistrement en ligne impossible ici (le JSON reste disponible dans Fichier)');
+      if(net)return toast('Serveur injoignable : enregistrement en ligne impossible ici (le JSON reste disponible dans Projet)');
       if(status===409&&j&&j.error==='conflict'){const res=merge3(onBase(),D,j.data);checkpoint();onQuiet=true;D=res.data;onQuiet=false;
         ON.rev=j.rev;ON.saved=j.saved;onSetBase(j.data);merged={stats:res.stats,saved:j.saved};continue;}
       if(!j||!j.ok)return toast(j&&j.error?`Enregistrement refus\u00E9 : ${j.error}`:'Enregistrement en ligne impossible');
@@ -839,7 +840,7 @@ async function onPull(){if(!ON.code||RC)return;const {net,j}=await onReq(null,`?
   else{const res=merge3(onBase(),D,j.data);onQuiet=true;D=res.data;onQuiet=false;const s=res.stats;msg=`Fusionn\u00E9 avec la r\u00E9v. ${j.rev}${s.fromThem?` \u00B7 ${plural(s.fromThem,'changement')} r\u00E9cup\u00E9r\u00E9${s.fromThem>1?'s':''}`:''}${s.conflicts?` \u00B7 ${plural(s.conflicts,'conflit')} : ta version gard\u00E9e`:''} \u00B7 pense \u00E0 enregistrer`;}
   const was=ON.dirty;onSetBase(j.data);ON.rev=j.rev;ON.saved=j.saved;ON.remoteRev=j.rev;ON.remoteSaved=j.saved;onQuiet=true;save();onQuiet=false;ON.dirty=was;onStore();renderAll();toast(msg);}
 async function onRevert(){if(!ON.code)return toast('Ce projet n\u2019est pas encore en ligne');await onOpen(ON.code,true);}
-async function onCopyLink(){if(!ON.code)return toast('Enregistre d\u2019abord le projet en ligne (Fichier \u203A Enregistrer)');try{await navigator.clipboard.writeText(onLink());toast('Lien de partage copi\u00E9');}catch(e){prompt('Lien de partage :',onLink());}}
+async function onCopyLink(){if(!ON.code)return toast('Enregistre d\u2019abord le projet en ligne (Projet \u203A Enregistrer en ligne)');try{await navigator.clipboard.writeText(onLink());toast('Lien de partage copi\u00E9');}catch(e){prompt('Lien de partage :',onLink());}}
 async function onOpen(code,revert){const {net,j}=await onReq(null,`?code=${encodeURIComponent(code)}`);
   if(net||!j||!j.ok){toast(j&&j.error?`Projet en ligne : ${j.error}`:'Projet en ligne inaccessible : version locale affich\u00E9e');return false;}
   if(revert)checkpoint();onQuiet=true;D=norm(j.data);ON={code,dirty:false,saved:j.saved,rev:j.rev,remoteRev:j.rev,remoteSaved:j.saved};onSetBase(j.data);onStore();afterLoad(true);setTimeout(()=>{onQuiet=false;},400);
@@ -847,7 +848,7 @@ async function onOpen(code,revert){const {net,j}=await onReq(null,`?code=${encod
 async function onCheck(){if(!ON.code||document.hidden||onBusy)return;const {net,j}=await onReq(null,`?code=${encodeURIComponent(ON.code)}&head=1`);if(net||!j||!j.ok)return;
   if(j.rev!==ON.remoteRev){ON.remoteRev=j.rev;ON.remoteSaved=j.saved;onStore();if(j.rev>ON.rev)toast(`Une version plus r\u00E9cente a \u00E9t\u00E9 enregistr\u00E9e (${onTime(j.saved)}) : elle sera fusionn\u00E9e \u00E0 ton prochain enregistrement`);}}
 async function onBoot(){const code=new URL(location.href).searchParams.get('p');
-  if(code&&/^[a-z0-9]{10}$/.test(code)){if(ON.code===code&&ON.dirty){renderOnline();onCheck();toast('Tu as des modifications non enregistr\u00E9es sur ce projet : Fichier \u203A Enregistrer pour les publier (fusion automatique), ou \u00AB Revenir \u00E0 la version en ligne \u00BB');}
+  if(code&&/^[a-z0-9]{10}$/.test(code)){if(ON.code===code&&ON.dirty){renderOnline();onCheck();toast('Tu as des modifications non enregistr\u00E9es sur ce projet : Projet \u203A Enregistrer en ligne pour les publier (fusion automatique), ou \u00AB Revenir \u00E0 la version en ligne \u00BB');}
     else await onOpen(code);}
   else if(ON.code){onUrl(ON.code);onCheck();}
   renderOnline();setInterval(onCheck,60000);addEventListener('focus',onCheck);document.addEventListener('visibilitychange',onCheck);}
@@ -1301,12 +1302,13 @@ document.addEventListener('keydown',e=>{const tag=(e.target.tagName||'').toLower
   if(e.key===' '){e.preventDefault();play();}
   else if(e.key==='ArrowLeft'){e.preventDefault();seek(now()-step);}else if(e.key==='ArrowRight'){e.preventDefault();seek(now()+step);}
   else if(e.key==='Home'){seek(0);}else if(k==='i'){e.preventDefault();markIn();}else if(k==='o'){e.preventDefault();markOut();}else if(k==='s'){cutScene();}else if(k==='r'){e.preventDefault();addMark();}else if(k==='m'){e.preventDefault();toggleMute();}else if(k==='f'){e.preventDefault();setCine(!UI.cine);}else if(e.key==='?'){e.preventDefault();openDlg('#dlgHelp');}});
-/* menu Fichier */
+/* menu Projet */
 function closeMenu(){$('#fileMenu').hidden=true;$('#btnFile').setAttribute('aria-expanded','false');}
 $('#btnFile').onclick=e=>{const m=$('#fileMenu');if(!m.hidden)return closeMenu();const r=e.currentTarget.getBoundingClientRect();m.style.top=(r.bottom+6+scrollY)+'px';m.style.left=Math.max(8,Math.min(innerWidth-270,r.right-260))+'px';m.hidden=false;$('#btnFile').setAttribute('aria-expanded','true');m.querySelector('button').focus();};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.swc'))document.querySelectorAll('.sw-pop').forEach(x=>x.hidden=true);if(!$('#fileMenu').hidden&&!e.target.closest('#fileMenu,#btnFile'))closeMenu();});
 $('#fileMenu').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;closeMenu();const a=b.dataset.act;
-  if(a==='onSave')onSave();else if(a==='onLink')onCopyLink();else if(a==='onPull')onPull();else if(a==='onRevert')onRevert();
+  if(a==='themes'){renderThemes();openDlg('#dlgThemes');}else if(a==='film')openFilm();
+  else if(a==='onSave')onSave();else if(a==='onLink')onCopyLink();else if(a==='onPull')onPull();else if(a==='onRevert')onRevert();
   else if(a==='saveJson')exportJson();else if(a==='openJson')$('#jsonFile').click();else if(a==='edl')exportEdl();else if(a==='csv')exportCsv();else if(a==='fcpxml')exportFcpxml();else if(a==='mp3')exportMp3();
   else if(a==='new'){if(D.cues.length||D.scenes.length>1)openDlg('#dlgNew');else newFilm();}});
 function newFilm(){checkpoint();D=blank();uid=2;onDetach();afterLoad(true);openFilm();}
@@ -1328,7 +1330,6 @@ $('#mixVid').addEventListener('input',e=>{MIX.video=+e.target.value;saveMix();ap
 $('#mixMute').onclick=toggleMute;$('#mixVMute').onclick=toggleVMute;
 /* r\u00E9glages du film */
 function openFilm(){$('#fNumLock').checked=!!D.film.numLock;$('#fPre').value=preS()?String(preS()):'';$('#fPost').value=postS()?String(postS()):'';$('#fShift').value='';$('#fTitle').value=D.film.title;$('#fYt').value=D.film.yt;$('#fFps').value=D.film.fps;$('#fStart').value=D.film.tcStart;openDlg('#dlgFilm');}
-$('#btnFilm').onclick=openFilm;
 $('#fShiftGo').onclick=()=>{let v=String($('#fShift').value||'').trim().replace('\u2212','-').replace(/\s*s$/,'');const neg=v.startsWith('-');v=v.replace(/^[+-]/,'');
   let d=/^\d+(?:[.,]\d+)?$/.test(v)?+v.replace(',','.'):parseDur(v);if(d==null||!d)return toast('D\u00E9calage non reconnu : un nombre de secondes, ex. +45 ou -1:30');if(neg)d=-d;
   checkpoint();D.scenes.forEach((s,i)=>{if(i)s.start+=d;});D.cues.forEach(c=>{c.in+=d;c.out+=d;});D.comments.forEach(m=>m.t+=d);
@@ -1339,7 +1340,7 @@ $('#fOk').onclick=()=>{const fps=$('#fFps').value,old=D.film.fps;D.film.fps=fps;
   const pre=secs($('#fPre').value),post=secs($('#fPost').value);if(pre==null||post==null){D.film.fps=old;return toast('Temps avant / apr\u00E8s non reconnu (secondes, ou mm:ss)');}
   D.film.fps=old;checkpoint();D.film.pre=pre;D.film.post=post;const wasLock=D.film.numLock;D.film.numLock=$('#fNumLock').checked;if(wasLock&&!D.film.numLock)toast('Num\u00E9rotation automatique r\u00E9tablie : les num\u00E9ros sont recalcul\u00E9s');const ytChanged=$('#fYt').value.trim()!==D.film.yt,oldYt=D.film.yt;Object.assign(D.film,{title:$('#fTitle').value.trim()||'Sans titre',yt:$('#fYt').value.trim(),fps,tcStart:framesTc(tcFrames(st))});
   closeDlg($('#dlgFilm'));save();if(ytChanged){setupVideo();if(oldYt&&(D.cues.length||D.comments.length||D.scenes.length>1)){RC_OLDYT=oldYt;setTimeout(()=>openDlg('#dlgRecalAsk'),300);}}else renderAll();};
-$('#btnThemes').onclick=()=>{renderThemes();openDlg('#dlgThemes');};
+
 $('#thAdd').onclick=addTheme;
 $('#themeRows').addEventListener('change',e=>{const r=e.target.closest('[data-th]');if(!r)return;const t=D.themes.find(x=>x.id===+r.dataset.th);if(!t)return;checkpoint();t[e.target.dataset.thf]=e.target.value;save();renderAll();});
 $('#themeRows').addEventListener('input',e=>{if(e.target.dataset.thf!=='color')return;const t=D.themes.find(x=>x.id===+e.target.closest('[data-th]').dataset.th);if(t){t.color=e.target.value;renderTimeline();renderLegend();}});

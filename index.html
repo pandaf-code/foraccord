@@ -101,6 +101,20 @@ button{cursor:pointer}
 .tc b{font-family:var(--f-mono);font-weight:500;font-size:22px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .tc span{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .spacer{flex:1}
+.top .film{display:flex;flex-direction:column;min-width:0}
+#projTitle{font-weight:600;font-size:15px;border:1px solid transparent;border-radius:6px;height:28px;padding:0 6px;margin-left:-7px;background:transparent;width:280px;max-width:60vw}
+#projTitle:hover{border-color:var(--line)}#projTitle:focus{border-color:var(--accent);background:var(--surface-2)}
+#projMeta{font-size:12px;color:var(--muted)}
+.save-state{font-size:11.5px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}.save-state:empty{display:none}.save-state i{width:7px;height:7px;border-radius:50%;background:var(--ok)}.save-state.dirty i{background:var(--warn)}
+.pmenu{position:absolute;z-index:60;min-width:220px;padding:6px;display:grid;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.pmenu[hidden]{display:none}
+.pmenu button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:6px}
+.pmenu button:hover,.pmenu button:focus-visible{background:var(--surface-2)}
+.top-row{display:flex;gap:14px;align-items:stretch;min-width:0}
+.top-row>.tm{flex:1;min-width:0}
+.tr-tile{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.tc-dur{text-transform:none!important}
+@media (max-width:900px){.top-row{flex-direction:column}.tr-tile{align-self:flex-end}}
 .new-btn{display:inline-flex;align-items:center;gap:6px;height:38px}
 .master{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
 .master .mv-btn{width:34px;height:34px}
@@ -871,21 +885,21 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
       <h1>FOR ACCORD</h1>
       <p>Film Score</p>
     </div>
-    <div class="transport">
-      <button class="tbtn play" id="playBtn" aria-label="Lecture (Espace)" title="Lecture depuis le d&#xE9;but &#xB7; Espace : depuis la position courante (accord ou mesures s&#xE9;lectionn&#xE9;s) &#xB7; Espace deux fois : depuis le d&#xE9;but"><svg viewBox="0 0 24 24" id="playIco"><path d="M7 4.5v15l13-7.5z"/></svg></button>
-      <button class="tbtn" id="loopBtn" aria-pressed="true" aria-label="Boucle" title="Boucle"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg></button>
-    </div>
-    <button class="btn new-btn" id="newBtn" title="Tout remettre &#xE0; z&#xE9;ro pour une nouvelle &#xE9;tude (Ctrl+Z pour revenir en arri&#xE8;re)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V8h4.5zM11 11v3H8v2h3v3h2v-3h3v-2h-3v-3z"/></svg>Nouveau</button>
-    <button class="btn new-btn" id="demoBtn" title="Recharger le morceau de d&#xE9;monstration (Ctrl+Z pour revenir en arri&#xE8;re)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-2 5.5 6 3.5-6 3.5z"/></svg>D&#xE9;mo</button>
-    <div class="tc" aria-live="off"><b id="tc">00:00:00:00</b><span id="bb">Mes 1 &#xB7; temps 1 &#xB7; 24 i/s</span></div>
+    <div class="film"><input type="text" id="projTitle" aria-label="Nom du projet" placeholder="Sans titre" spellcheck="false" autocomplete="off"><span id="projMeta"></span><span id="saveState" class="save-state"></span></div>
     <div class="spacer"></div>
     <button class="btn warn" id="listenWarn" hidden></button>
     <button class="btn acct-btn" id="shareBtn" hidden aria-haspopup="dialog" title="Cr&#xE9;er un lien d&#x2019;&#xE9;coute &#xE0; envoyer (lecture seule, sur t&#xE9;l&#xE9;phone ou ordinateur)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></g></svg><span>Partager</span></button>
     <button class="btn acct-btn" id="acctBtn" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.2-4.2 4.4-6 8-6s6.8 1.8 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="acctLbl">Se connecter</span></button>
+    <button class="btn" id="projBtn" aria-haspopup="menu" aria-expanded="false">Projet &#x25BE;</button>
     <button class="tbtn gear-btn help-top" id="gHelpBtn" aria-haspopup="dialog" aria-label="Aide et raccourcis clavier" title="Aide et raccourcis clavier">?</button>
     <button class="tbtn gear-btn" id="setBtn" aria-haspopup="dialog" aria-label="Param&#xE8;tres g&#xE9;n&#xE9;raux" title="Param&#xE8;tres g&#xE9;n&#xE9;raux"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
   </header>
+  <div class="pmenu" id="projMenu" role="menu" hidden>
+    <button role="menuitem" data-act="new" title="Tout remettre &#xE0; z&#xE9;ro pour une nouvelle &#xE9;tude (Ctrl+Z pour revenir en arri&#xE8;re)">Nouveau</button>
+    <button role="menuitem" data-act="demo" title="Recharger le morceau de d&#xE9;monstration (Ctrl+Z pour revenir en arri&#xE8;re)">Charger la d&#xE9;mo</button>
+  </div>
 
+  <div class="top-row">
   <section class="controls tm" aria-label="Tonalit&#xE9; et mode">
     <div class="tm-left">
     <h2 class="sound-h h-help">Tonalit&#xE9; et mode <button class="help-btn" data-help="modeHelpPop" aria-label="Aide : les modes &#xE0; l&#x2019;image" title="Les modes et leur couleur &#xE0; l&#x2019;image">?</button></h2>
@@ -897,6 +911,14 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
     <div class="field tm-kb"><span class="lbl mk-head"><button class="mk-play ic-play" id="scalePlay" aria-label="Jouer la gamme" title="Jouer la gamme"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L20 12z"/></svg><svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></button><span id="miniLbl">Gamme</span></span><div class="mini-kb" id="miniKb" role="group" aria-label="Clavier de la gamme"></div></div>
     <div class="fn-open"><button class="btn" data-help="fnHelpPop" aria-haspopup="dialog" title="Les accords de la gamme, leur degr&#xE9; et leur fonction"><span class="pill fn-T">T</span><span class="pill fn-SD">SD</span><span class="pill fn-D">D</span> Degr&#xE9;s et fonctions</button></div>
   </section>
+  <section class="tr-tile" aria-label="Lecture">
+    <div class="transport">
+      <button class="tbtn play" id="playBtn" aria-label="Lecture (Espace)" title="Lecture depuis le d&#xE9;but &#xB7; Espace : depuis la position courante (accord ou mesures s&#xE9;lectionn&#xE9;s) &#xB7; Espace deux fois : depuis le d&#xE9;but"><svg viewBox="0 0 24 24" id="playIco"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <button class="tbtn" id="loopBtn" aria-pressed="true" aria-label="Boucle" title="Boucle"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg></button>
+    </div>
+    <div class="tc" aria-live="off"><b id="tc">00:00:00:00</b><span id="bb">Mes 1 &#xB7; temps 1 &#xB7; 24 i/s</span><span class="tc-dur" id="songDur"></span></div>
+  </section>
+  </div>
 
   <section class="panel secs" aria-label="Sections du morceau">
     <div class="secs-head">
@@ -1087,7 +1109,7 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
     <p class="hint" id="dlNote" hidden>Les boutons d&#x2019;export n&#x2019;apparaissent pas ici : le t&#xE9;l&#xE9;chargement n&#x2019;est pas disponible dans cette vue.</p>
   </section>
 
-  <footer class="app-ver" id="appVer">V 3.08 - 18/12/2026</footer>
+  <footer class="app-ver" id="appVer">V 3.09 - 20/12/2026</footer>
 </div>
 
 <div class="toast" id="status" role="status" aria-live="polite"></div>
@@ -2597,7 +2619,7 @@ function renderControls(){if(!document.getElementById('fnHelpPop').hidden)render
   {const lb=$('#scaleLock');const on=!!S.scaleLock;lb.setAttribute('aria-pressed',on);lb.setAttribute('aria-label',on?'Gamme verrouill\u00E9e : cliquer pour lib\u00E9rer':'Gamme libre : cliquer pour verrouiller');
    lb.innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v8A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-8A1.5 1.5 0 0 1 5.5 10H7zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>'
      :'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10h9.5A1.5 1.5 0 0 1 20 11.5v8A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-8A1.5 1.5 0 0 1 5.5 10H7V7a5 5 0 0 1 9.6-2l-1.8.9A3 3 0 0 0 9 7v3z"/></svg>';}
-  if(document.activeElement!==$('#projName'))$('#projName').value=S.projName||'';$('#tempo').value=S.tempo;$('#tempoRange').value=S.tempo;$('#tempoOut').textContent=S.tempo;$('#target').value=S.target;renderTempoInfo();$('#swingSel').value=String(S.swing);$('#pedal').checked=S.pedal;$('#rev').value=S.reverb;
+  if(document.activeElement!==$('#projName'))$('#projName').value=S.projName||'';if(document.activeElement!==$('#projTitle'))$('#projTitle').value=S.projName||'';$('#tempo').value=S.tempo;$('#tempoRange').value=S.tempo;$('#tempoOut').textContent=S.tempo;$('#target').value=S.target;renderTempoInfo();$('#swingSel').value=String(S.swing);$('#pedal').checked=S.pedal;$('#rev').value=S.reverb;
   $('#loopBtn').setAttribute('aria-pressed',S.loop);
 }
 function chip(c,tag,extra,fnPill){const d=`data-root="${c.root}" data-q="${c.q.join(',')}"${c.ext&&c.ext!=='triad'?` data-ext="${c.ext}" data-sev="${c.sev}" data-nin="${c.nin}"`:''}${c.ext==='libre'&&c.iv?` data-iv="${c.iv.join(',')}" data-sfx="${esc(c.sfx||'')}"`:''}${c.inv?` data-inv="${c.inv}"`:''}${c.bassIv!=null?` data-biv="${c.bassIv}"`:''}`;const k=heardKey(c);
@@ -3452,7 +3474,7 @@ function redo(){const s=REDO.pop();if(!s){setStatus('Rien \u00E0 r\u00E9tablir')
 
 /* Clavier */
 
-function renderAll(){if(window.SEC_READY)renderSections();renderControls();renderSed();renderPalette();renderTimeline();renderInspector();renderSuggest();renderCircle();renderTzOps();renderTonnetz();renderCads();renderMoods();renderTray();renderRoll();}
+function renderAll(){if(window.headSoon)window.headSoon();if(window.SEC_READY)renderSections();renderControls();renderSed();renderPalette();renderTimeline();renderInspector();renderSuggest();renderCircle();renderTzOps();renderTonnetz();renderCads();renderMoods();renderTray();renderRoll();}
 function renderProgAreas(){const prev=renderLane.n;renderTimeline();renderInspector();renderSuggest();renderCircle();renderTonnetz();renderCads();renderTray();renderRoll();save();
   if(prev!=null&&S.prog.length>prev)showSelChord();}
 /* accord ajout\u00E9 : on fait d\u00E9filer pour qu'il soit visible */
@@ -3463,7 +3485,7 @@ function showSelChord(){const c=S.prog[S.sel];if(!c)return;
 
 /* ---------- Actions ---------- */
 function insert(c){selSlot=null;checkpoint();const at=S.prog.length?Math.min(S.sel+1,S.prog.length):0;S.prog.splice(at,0,c);S.sel=at;renderProgAreas();}
-function save(){if(LISTEN_TOK)return;if(window.SEC_READY&&S.sections&&S.sections.length){syncCur();secRefreshSoon();}try{localStorage.setItem('aai-draft',JSON.stringify({S:{...S,prog:S.prog}}));}catch(e){}syncMark();}
+function save(){if(window.headSoon)window.headSoon();if(LISTEN_TOK)return;if(window.SEC_READY&&S.sections&&S.sections.length){syncCur();secRefreshSoon();}try{localStorage.setItem('aai-draft',JSON.stringify({S:{...S,prog:S.prog}}));}catch(e){}syncMark();}
 /* blocs de sections : leur largeur suit le nombre de mesures ; mis \u00E0 jour une fois par image apr\u00E8s toute modification */
 var secRaf=0;function secRefreshSoon(){if(secRaf||typeof requestAnimationFrame!=='function')return;secRaf=requestAnimationFrame(()=>{secRaf=0;renderSections();});}
 /* le morceau ou les pr\u00E9f\u00E9rences ont chang\u00E9 depuis le dernier envoi au compte */
@@ -4033,7 +4055,9 @@ $('#styOpen').onclick=()=>$('#styFile').click();
 $('#styFile').addEventListener('change',e=>{readProjectFile(e.target.files[0]);e.target.value='';e.target.blur();$('#styOpen').blur();});
 function readProjectFile(f){if(!f)return;if(/\.midi?$/i.test(f.name)){importMidi(f);return;}if(!/\.json$/i.test(f.name)){setStatus('Choisis un fichier .accords.json');return;}
   f.text().then(t=>{let o;try{o=JSON.parse(t);}catch(e){setStatus(`\u00AB ${f.name} \u00BB est illisible (JSON invalide)`);return;}if(o&&o.format===STYLES_FMT){importStyles(o,f.name);return;}if(openProject(o,f.name))cloudDetach();}).catch(()=>setStatus('Lecture du fichier impossible'));}
-$('#projName').addEventListener('input',e=>{S.projName=e.target.value;save();syncExpFmt();});
+$('#projName').addEventListener('input',e=>{S.projName=e.target.value;$('#projTitle').value=S.projName;save();syncExpFmt();});
+$('#projTitle').addEventListener('input',e=>{S.projName=e.target.value;$('#projName').value=S.projName;save();syncExpFmt();});
+$('#projTitle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();e.target.blur();}});
 $('#projOpen').onclick=()=>$('#projFile').click();
 $('#projFile').addEventListener('change',e=>{readProjectFile(e.target.files[0]);e.target.value='';e.target.blur();$('#projOpen').blur();});
 $('#projSave').onclick=async()=>{if(!dl)return;
@@ -4688,14 +4712,35 @@ applyRollH();renderAll();
 /* ---------- Nouveau : tout remettre \u00E0 z\u00E9ro (pr\u00E9f\u00E9rences d'\u00E9coute et d'affichage conserv\u00E9es) ---------- */
 /* le projet en cours n'est plus celui enregistr\u00E9 en ligne */
 const cloudDetach=()=>setCloud(null);
-$('#newBtn').onclick=()=>{cloudDetach();
+function newProject(){cloudDetach();
   stopListening();if(PREFS.analysis===false){PREFS.analysis=true;savePrefs();applyPrefs();}if(popOpen)closePop();['tempoPop','detPop','trkPop','helpPop','circHelpPop'].forEach(id=>{const el=$('#'+id);if(el)el.hidden=true;});
   checkpoint();const keep={rollH:S.rollH,rollView:0,rollZoom:S.rollZoom,masterVol:S.masterVol,masterMute:S.masterMute,rollGrid:S.rollGrid,rollWin:S.rollWin,customStyles:S.customStyles,customDrums:S.customDrums};
   const def=JSON.parse(S_DEFAULT);Object.keys(S).forEach(k=>{S[k]=k in def?def[k]:S[k];});Object.assign(S,keep);
   S.prog=[];S.roll=[];S.sel=0;S.rollSel=0;S.rollBars=4;S.projName='';S.sections=[];S.arrangement=[];S.curSection='';SEL.clear();heard=null;circHeard=null;ensureSections();
   applyRollH();renderAll();save();$('#rollScroll').scrollLeft=0;window.scrollTo({top:0,behavior:'smooth'});
-  setStatus('Nouvelle \u00E9tude : tout est remis \u00E0 z\u00E9ro (Ctrl+Z pour revenir en arri\u00E8re)');};
-$('#demoBtn').onclick=()=>{cloudDetach();stopListening();const keep={masterVol:S.masterVol,masterMute:S.masterMute,tapMode:S.tapMode};loadDemo();Object.assign(S,keep);S.playScope='song';renderSections();applyMaster();save();$('#rollScroll').scrollLeft=0;setStatus('D\u00E9mo recharg\u00E9e (Ctrl+Z pour revenir en arri\u00E8re)');};
+  setStatus('Nouvelle \u00E9tude : tout est remis \u00E0 z\u00E9ro (Ctrl+Z pour revenir en arri\u00E8re)');}
+function demoProject(){cloudDetach();stopListening();const keep={masterVol:S.masterVol,masterMute:S.masterMute,tapMode:S.tapMode};loadDemo();Object.assign(S,keep);S.playScope='song';renderSections();applyMaster();save();$('#rollScroll').scrollLeft=0;setStatus('D\u00E9mo recharg\u00E9e (Ctrl+Z pour revenir en arri\u00E8re)');}
+/* V 3.09 : en-t\u00EAte comme Spotting : nom du projet, indications principales, \u00E9tat de la sauvegarde ; dur\u00E9e dans la tuile de lecture */
+let headTm=0;window.headSoon=()=>{clearTimeout(headTm);headTm=setTimeout(renderHead,250);};
+function renderHead(){if(LISTEN_TOK)return;
+  const secs=PREFS.useSections&&(S.arrangement||[]).length>0;let song=0,sect=0;
+  try{if(secs){song=buildSong().total||0;sect=S.curSection?(buildSong(null,[S.curSection]).total||0):0;}else{sect=buildSong(null,S.curSection?[S.curSection]:[]).total||0;if(!sect){const r=buildEvents({drums:true});sect=(r.total||0)*spb();}}}catch(e){}
+  const n=secs?(S.sections||[]).length:0;
+  const meta=[secs?`${fmtDur(song)} \u00B7 ${n} section${n>1?'s':''}`:fmtDur(sect),keyLabel(S.key,S.mode),`${S.tempo} BPM`,`${meter()}/4`];
+  $('#projMeta').textContent=meta.join(' \u00B7 ');
+  if(document.activeElement!==$('#projTitle'))$('#projTitle').value=S.projName||'';
+  const whole=secs&&S.playScope==='song';$('#songDur').textContent=`${whole?'Morceau':secs?'Section':'Dur\u00E9e'} ${fmtDur(whole?song:sect)}`;
+  const el=$('#saveState');let txt='Enregistr\u00E9 dans ce navigateur',dirty=false;
+  if(typeof ACCT!=='undefined'&&ACCT.user){dirty=!!syncRec().dirty;txt=dirty?'Envoi vers ton compte\u2026':'Enregistr\u00E9 sur ton compte';}
+  if(typeof CLOUD!=='undefined'&&CLOUD)txt+=` \u00B7 projet en ligne \u00AB ${CLOUD.name} \u00BB du ${fmtWhen(CLOUD.updated)}`;
+  el.className='save-state'+(dirty?' dirty':'');el.innerHTML='<i></i>';el.appendChild(document.createTextNode(txt));}
+window.headSoon();
+/* V 3.09 : menu Projet (Nouveau, Charger la d\u00E9mo), comme le menu Projet de Spotting */
+function closeProjMenu(){$('#projMenu').hidden=true;$('#projBtn').setAttribute('aria-expanded','false');}
+$('#projBtn').onclick=e=>{const m=$('#projMenu');if(!m.hidden)return closeProjMenu();const r=e.currentTarget.getBoundingClientRect();m.style.top=(r.bottom+6+scrollY)+'px';m.style.left=Math.max(8,Math.min(innerWidth-230,r.right-220))+'px';m.hidden=false;$('#projBtn').setAttribute('aria-expanded','true');m.querySelector('button').focus();};
+document.addEventListener('pointerdown',e=>{if(!$('#projMenu').hidden&&!e.target.closest('#projMenu,#projBtn'))closeProjMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#projMenu').hidden){e.stopPropagation();closeProjMenu();$('#projBtn').focus();}},true);
+$('#projMenu').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;closeProjMenu();if(b.dataset.act==='new')newProject();else if(b.dataset.act==='demo')demoProject();});
 $('#tapSel').value=S.tapMode||'plaque';
 $('#tapSel').addEventListener('change',e=>{S.tapMode=e.target.value;save();setStatus({style1:'Clic sur une tuile : 1 mesure dans le Style',style2:'Clic sur une tuile : 2 mesures dans le Style',hold:'Clic sur une tuile : le Style joue tant que tu maintiens le clic',plaque:'Clic sur une tuile : accord simple (plaqu\u00E9)'}[S.tapMode]);});
 $('#masterVol').addEventListener('input',e=>{S.masterVol=+e.target.value;if(S.masterVol>0)S.masterMute=false;applyMaster();save();});
@@ -4706,7 +4751,7 @@ applyMaster();
    Le bouton n'appara\u00EEt que si le serveur r\u00E9pond : dans l'aper\u00E7u Claude ou hors ligne, rien ne change. */
 const ACCT={on:false,user:null,mode:'login',token:null};
 let CLOUD=(()=>{try{return JSON.parse(localStorage.getItem('aai-cloud')||'null');}catch(e){return null;}})();
-function setCloud(c){CLOUD=c;try{c?localStorage.setItem('aai-cloud',JSON.stringify(c)):localStorage.removeItem('aai-cloud');}catch(e){}renderProjCloud();}
+function setCloud(c){CLOUD=c;if(window.headSoon)window.headSoon();try{c?localStorage.setItem('aai-cloud',JSON.stringify(c)):localStorage.removeItem('aai-cloud');}catch(e){}renderProjCloud();}
 /* le nom du projet et celui de la sauvegarde en ligne vont ensemble : l'un remplit l'autre quand il est vide */
 const projNameSet=()=>(S.projName||'').trim();
 function adoptName(n){if(projNameSet()||!n)return;S.projName=n;const i=byId('projName');if(i&&document.activeElement!==i)i.value=n;save();syncExpFmt();}
@@ -4716,7 +4761,7 @@ function renderProjCloud(){const g=byId('projCloudGrp');if(!g)return;g.hidden=!A
 async function api(action,body){const opt=body?{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-For-Accord':'1'},body:JSON.stringify(body)}:{credentials:'same-origin'};
   let r,j;try{r=await fetch('api/api.php?action='+action,opt);j=await r.json();}catch(e){throw new Error('Serveur injoignable : v\u00E9rifie ta connexion.');}
   if(!j||!j.ok){if(r&&r.status===401&&action!=='login'&&action!=='delete_account'){ACCT.user=null;renderAcct();}throw new Error((j&&j.error)||'Erreur inattendue.');}return j;}
-function renderAcct(){const b=document.getElementById('acctBtn');b.hidden=!ACCT.on;document.getElementById('shareBtn').hidden=!(ACCT.on&&ACCT.user);b.classList.toggle('on',!!ACCT.user);
+function renderAcct(){if(window.headSoon)window.headSoon();const b=document.getElementById('acctBtn');b.hidden=!ACCT.on;document.getElementById('shareBtn').hidden=!(ACCT.on&&ACCT.user);b.classList.toggle('on',!!ACCT.user);
   renderProjCloud();document.getElementById('acctLbl').textContent=ACCT.user?'Mes projets':'Se connecter';b.title=ACCT.user?`Connect\u00E9 : ${ACCT.user.email} \u00B7 projets en ligne`:'Se connecter pour enregistrer tes projets en ligne';}
 
 function acctMode(m){ACCT.mode=m;const T={login:['Se connecter','Se connecter'],register:['Cr\u00E9er un compte','Cr\u00E9er mon compte'],forgot:['Mot de passe oubli\u00E9','Envoyer le lien'],newpass:['Nouveau mot de passe','Enregistrer le mot de passe']}[m];
@@ -4792,7 +4837,7 @@ window.syncSchedule=()=>{syncGen++;if(!ACCT.user||syncPending)return;clearTimeou
 async function syncPush(){clearTimeout(syncTm);if(!ACCT.user||syncBusy||syncPending)return;syncBusy=true;const g=syncGen,email=ACCT.user.email;
   try{const j=await api('state_put',{data:{prefs:PREFS,styles:S.customStyles||{},drums:S.customDrums||{},draft:projectData(),cloud:CLOUD}});
     const r=syncRec();r.u=email;r.at=j.updated;if(g===syncGen)r.dirty=false;syncSet(r);}
-  catch(x){}finally{syncBusy=false;if(g!==syncGen&&ACCT.user)window.syncSchedule();}}
+  catch(x){}finally{syncBusy=false;if(window.headSoon)window.headSoon();if(g!==syncGen&&ACCT.user)window.syncSchedule();}}
 function syncApply(d,at){window.SYNC_MUTE=true;
   try{if(d.prefs&&typeof d.prefs==='object'){Object.keys(d.prefs).forEach(k=>{PREFS[k]=d.prefs[k];});try{localStorage.setItem('aai-prefs',JSON.stringify(PREFS));}catch(e){}applyPrefs();}
     if(d.styles&&typeof d.styles==='object')S.customStyles={...(S.customStyles||{}),...d.styles};
