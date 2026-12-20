@@ -67,6 +67,8 @@ Décisions de l'utilisateur :
 - Film Score **V 3.08** (18/12/2026) : « Et ensuite ? » placé à droite de « Accords de la gamme » (sous les deux entre 921 et 1500 px) ; Cycle des quintes, Accords de la gamme et Et ensuite ? réunis sous un seul réglage d’affichage « Accords de la gamme » (clé `hide.harm`, affiché si l’un des trois l’était).
 - Film Score **V 3.09** et Spotting (20/12/2026) : en-têtes homogènes. Film Score : nom du projet + indications + état de la sauvegarde sous le titre, menu « Projet » (Nouveau, Charger la démo), lecture et timecode déplacés dans une tuile à droite du bloc Tonalité et mode. Spotting : menu « Fichier » renommé « Projet », Thèmes et Réglages du film rangés dedans.
 - Film Score **V 3.10** et Spotting (20/12/2026) : titre « FOR ACCORD » à la même taille dans les deux modules (22 px, comme Film Score).
+- Film Score **V 3.11** et Spotting (20/12/2026) : titre « FOR ACCORD » ramené à 19 px dans les deux modules ; bandeau du haut de Film Score à la hauteur de celui de Spotting (indications et sauvegarde sur une ligne, boutons ronds de 36 px).
+- Film Score **V 3.12** (20/12/2026) : titre de l'onglet comme Spotting, « Nom du projet · Film Score » (ou « FOR ACCORD Film Score » sans nom), mis à jour quand on renomme le projet. Page d'écoute inchangée (« Nom · FOR ACCORD »).
 - Spotting (19/12/2026) : **vidéo en grand** — bouton plein écran dans le transport (touche F), vidéo seule avec mini-timeline (cues, coupes, repères, tête de lecture) et transport.
 - **GitHub adopté** finalement : dépôt privé `pandaf-code/foraccord`, créé par l'utilisateur ; tout l'historique depuis la V 2.59 y est envoyé, puis un envoi après chaque modification.
 
