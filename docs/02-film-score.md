@@ -1,6 +1,6 @@
 # 02 — FOR ACCORD Film Score (`index.html`)
 
-État de référence : **V 3.11 - 20/12/2026**.
+État de référence : **V 3.12 - 20/12/2026**.
 Sous-titre : « Film Score » (remplace l'ancien « Assistant d'harmonie à l'image »).
 
 ## Ce que fait l'appli, bloc par bloc
