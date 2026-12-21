@@ -53,6 +53,7 @@ L'écran est fait de blocs (panneaux). Certains sont masqués par défaut et s'a
 ### Sauvegarde, import, export
 - **Projet** : nom (sert aussi aux fichiers exportés).
 - **En ligne** (avec compte) : Enregistrer en ligne, Mes projets…, synchronisation entre appareils.
+- Depuis la V 3.13, plus de bouton « Mes projets » dans l'en-tête : le compte est dans le **menu Projet** (Se connecter… ; une fois connecté : adresse, Enregistrer en ligne, Enregistrer en ligne sous…, Mes projets en ligne…, Se déconnecter). Ces lignes n'apparaissent que si le serveur répond. Renommer, supprimer, supprimer le compte : dans la fenêtre Mes projets.
 - **Fichier** : `.accords.json` (toute la session, avec styles et rythmes perso) ; glisser-déposer d'un `.accords.json`, `.styles.json` ou `.mid`.
 - **MIDI** : export section ou morceau, multipiste `.mid` ou une piste par fichier (`.zip`) ; import d'un `.mid` dans la piste en cours.
 - **Audio** : WAV ou MP3, section ou morceau entier.
