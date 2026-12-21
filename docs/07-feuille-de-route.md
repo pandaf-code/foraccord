@@ -16,6 +16,12 @@
   - Styles / Rythmes : break toutes les 4 ou 8 mesures ; niveaux « calme / plein » ; styles pizzicato, pédale seule, ostinato minimaliste, coups d'orchestre ; doublon « Battement de cœur » (style et rythme).
   - Pédagogie : récit de la progression, écoute comparée A/B des cadences, mini-exercices pour la master class.
 
+## Jeu humain (suite du style Piano rubato, V 3.14)
+- Réglage « Jeu humain » par piste (cadenas, intensité, caractère : naturel, romantique, retenu, jazz ; pédale ; dé « autre interprétation »).
+- Choix d'affichage dans le piano roll : écrit / joué / les deux.
+- Export MIDI : option « notes jouées » / « notes écrites ».
+- D'autres styles rubato ; rythmes de batterie qui « suivent la respiration » (timbales, percussions libres).
+
 ## Spotting
 - Recalage : **comparaison A/B** ancienne / nouvelle vidéo ; **recalage automatique** par import des EDL des deux montages.
 - MP3 **étape 2** : envoi sur le serveur OVH (`upload.php`) pour le partage.
