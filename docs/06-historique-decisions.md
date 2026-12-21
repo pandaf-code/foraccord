@@ -72,6 +72,11 @@ Décisions de l'utilisateur :
 - Spotting (19/12/2026) : **vidéo en grand** — bouton plein écran dans le transport (touche F), vidéo seule avec mini-timeline (cues, coupes, repères, tête de lecture) et transport.
 - **GitHub adopté** finalement : dépôt privé `pandaf-code/foraccord`, créé par l'utilisateur ; tout l'historique depuis la V 2.59 y est envoyé, puis un envoi après chaque modification.
 
+## 21/12/2026 — jeu humain (V 3.14)
+- Demande : un rubato de piano réaliste, **non destructif** (on continue d'éditer ses notes), exporté en MIDI.
+- Discussion : réglage par piste, puis rubato comme propriété d'un style. Décision de l'utilisateur pour une première version simple : **un seul style « Piano rubato »** ; s'il est choisi, le rubato piano + accords s'active sans autre réglage ; la batterie n'est pas affectée.
+- Laissés pour plus tard (voir feuille de route) : réglages par piste (intensité, caractère), choix d'affichage écrit / joué dans le piano roll, option d'export « notes écrites ».
+
 ## Ce qui a été essayé puis abandonné (pour ne pas le reproposer)
 - Graphie « for. ».
 - Icône bulle pour les commentaires sur la timeline (retour aux ronds).

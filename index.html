@@ -1122,7 +1122,7 @@ html.lsn-mode #lsn{display:flex;flex-direction:column;gap:14px;max-width:520px;m
     <p class="hint" id="dlNote" hidden>Les boutons d&#x2019;export n&#x2019;apparaissent pas ici : le t&#xE9;l&#xE9;chargement n&#x2019;est pas disponible dans cette vue.</p>
   </section>
 
-  <footer class="app-ver" id="appVer">V 3.13 - 21/12/2026</footer>
+  <footer class="app-ver" id="appVer">V 3.14 - 21/12/2026</footer>
 </div>
 
 <div class="toast" id="status" role="status" aria-live="polite"></div>
@@ -1534,7 +1534,7 @@ function patNorm(p){if(p&&(p.div===2||p.div===3)){p.notes.forEach(n=>{n.s*=2;n.l
 const SOUND_KEYS=['inst','bassInst','voicing','swing','pedal','reverb'];
 const SND=(inst,bassInst,voicing,swing,pedal,reverb)=>({inst,bassInst,voicing,swing,pedal,reverb});
 const STYLE_CATS=['Tenues et suspense','Pulsations et action','Arp\u00E8ges et tendresse','Danses et caract\u00E8re','Jeu vid\u00E9o et r\u00E9tro','Styles musicaux'];
-function ST(cat,name,d,o,rows,snd){const p=patFrom(name,d,o.m||4,o.div||2,o.bars||1,rows,o.retrig);if(o.antic)p.antic=o.antic*(p.div/(o.div||2));p.cat=cat;p.snd=snd;if(o.t)p.tempo=o.t;return p;}
+function ST(cat,name,d,o,rows,snd){const p=patFrom(name,d,o.m||4,o.div||2,o.bars||1,rows,o.retrig);if(o.rub)p.rub=true;if(o.antic)p.antic=o.antic*(p.div/(o.div||2));p.cat=cat;p.snd=snd;if(o.t)p.tempo=o.t;return p;}
 const [C1,C2,C3,C4,C6,C5]=STYLE_CATS;
 const MOTIFS={
   'm:piano':ST(C1,'Piano tenu','accord de piano tenu toute la mesure, sans fioriture : le plus simple pour \u00E9couter une grille',{t:100},{ch:'x-------',b:'x-------'},SND('piano','piano','fluide',.5,false,.25)),
@@ -1551,6 +1551,7 @@ const MOTIFS={
   'm:syncope':ST(C2,'G\u00E9n\u00E9rique syncop\u00E9 3+3+2','accords en 3+3+2 croches : \u00E9nergie pop, ouverture de s\u00E9rie',{t:120},{ch:'x--x--x-',b:'x--x--x-'},SND('piano','basse','serre',.5,false,.3)),
   'm:arpege':ST(C3,'Arp\u00E8ge intime','notes \u00E9gren\u00E9es en croches : confidence, souvenir, piano seul',{t:76},{r:'x...x...',t:'.x...x..',q:'..x...x.',r8:'...x...x',b:'x-------'},SND('piano','piano','fluide',.5,false,.35)),
   'm:arpouv':ST(C3,'Arp\u00E8ge lyrique','part de la basse et s\u2019ouvre sur deux octaves : romantique, grand piano',{t:72},{b:'x-------',b5:'.x......',b8:'..x.....',t:'...x...x',q:'....x.x.',r8:'.....x..'},SND('piano','piano','fluide',.5,false,.4)),
+  'm:rubato':ST(C3,'Piano rubato','arp\u00E8ge de grand piano jou\u00E9 avec rubato : le tempo respire avec la phrase, m\u00E9lodie et accords \u00E9gren\u00E9s, p\u00E9dale ; tes notes restent telles qu\u2019\u00E9crites, la batterie reste cal\u00E9e',{t:66,rub:1},{b:'x-------',b5:'.x......',b8:'..x.....',t:'...x...x',q:'....x.x.',r8:'.....x..'},SND('piano','piano','fluide',.5,false,.4)),
   'm:arp16':ST(C3,'Arp\u00E8ge f\u00E9erique','monte et redescend en doubles : merveilleux, magie, \u00E9merveillement',{t:84,div:4},{r:'x.......x.......',t:'.x.....x.x.....x',q:'..x...x...x...x.',r8:'...x.x.....x.x..',t8:'....x.......x...',b:'o---------------'},SND('harpe','basse','ouvert',.5,false,.55)),
   'm:arp3':ST(C3,'Berceuse en triolets','arp\u00E8ge doux en triolets : enfance, r\u00EAverie, tendresse',{t:66,div:3},{r:'x.....x.....',t:'.x...x.x...x',q:'..x.x...x.x.',r8:'...x.....x..',b:'o-----------'},SND('piano','piano','fluide',.5,false,.45)),
   'm:lyrique4':ST(C3,'Th\u00E8me lyrique','arp\u00E8ge qui gagne un registre \u00E0 chaque mesure, descente en doubles pour relancer la phrase : g\u00E9n\u00E9rique intimiste, souvenir',{div:4,bars:4,t:76},{b:'x---------------x---------------x---------------x---------------',r:'X-..............X-..............................................',q:'..x-..x-..x-..x-..x-......x-....X-....................x-..x-..x.',r8:'....x-......x-......x-..x-..x-....x-..x-..x-..x-X-..x-.......x..',t:'........x-..............................................x-.....x',t8:'......................x-......x-....x-......x-....x-........x...',x:'........................................x-......................'},SND('piano','piano','fluide',.5,false,.45)),
@@ -2309,6 +2310,60 @@ function rollEnd(){return S.roll.reduce((a,n)=>Math.max(a,n.s+n.d),0);}
 /* la progression est jou\u00E9e une fois ; la grille peut aller au-del\u00E0 (mesures sans accord) */
 function playLen(){const P=totalBeats(),R=ceilM(Math.max(rollEnd(),(S.rollBars||0)*meter()));return Math.max(P,R);}
 function progStarts(){const st=[];let t=0;S.prog.forEach(c=>{st.push(t);t+=c.beats;});return st;}
+/* ---------- Jeu humain (V 3.14) : style \u00AB Piano rubato \u00BB. Interpr\u00E9tation calcul\u00E9e \u00E0 la lecture : les notes \u00E9crites ne changent jamais.
+   Le tempo respire avec la phrase (presse vers le sommet, retient \u00E0 la fin, le temps pris est rendu), m\u00E9lodie l\u00E9g\u00E8rement en avance,
+   accords \u00E9gren\u00E9s basse en premier, nuances qui suivent la phrase, p\u00E9dale de sustain relev\u00E9e \u00E0 chaque accord. La batterie reste cal\u00E9e.
+   Hasard d\u00E9terministe (m\u00EAme interpr\u00E9tation \u00E0 chaque \u00E9coute, export = ce qu'on entend). ---------- */
+const HUM={rub:.38,lead:24,spr:26,jit:9,dyn:.32,vj:.1,leg:30};
+const humOn=()=>!!(stylePat(S.style)||{}).rub;
+const PED_INST=new Set(['piano']);
+function hrnd(a,b,c){let h=(Math.round(a*960)*668265263^Math.round(b)*374761393^(c|0)*2246822519)|0;h=Math.imul(h^(h>>>15),2246822519);h=Math.imul(h^(h>>>13),3266489917);h^=h>>>16;return (h>>>0)/4294967296;}
+const hgau=(a,b,c)=>Math.max(-2.5,Math.min(2.5,(hrnd(a,b,c)+hrnd(a,b,c+101)+hrnd(a,b,c+211)-1.5)*2));
+/* phrases : coup\u00E9es apr\u00E8s un silence ou une note longue de la m\u00E9lodie ; 1 \u00E0 4 mesures ; mesure par mesure si une batterie (cal\u00E9e) joue */
+function humPhrases(notes,total,byBar){const M=meter(),cuts=[0];
+  if(!byBar){const ns=notes.slice().sort((a,b)=>a.t-b.t);let end=0,long=false;
+    ns.forEach(n=>{if(n.t>end+.74||(long&&n.t>=end-.01)){const c=Math.round(n.t/M)*M;if(c>cuts[cuts.length-1])cuts.push(c);}end=Math.max(end,n.t+n.d);long=n.d>=2-1e-6;});}
+  cuts.push(total);const out=[];
+  for(let i=0;i<cuts.length-1;i++){let a=cuts[i];const b=cuts[i+1];const len=byBar?M:(b-a>4*M?2*M:b-a);
+    while(a<b-1e-6){const e=b-a<len*1.5?b:a+len;out.push([a,e]);a=e;}}
+  return out.filter(([a,b])=>b-a>=1-1e-6);}
+/* d\u00E9placement du temps dans une phrase : u\u00B2(1-u), au tempo au d\u00E9part, en avance jusqu'aux 2/3, \u00E9largi \u00E0 la fin, revenu en place \u00E0 la fin */
+function humWarp(ph,amp){return x=>{for(const [a,b] of ph){if(x>a&&x<b){const L=b-a,u=(x-a)/L;return x-amp*L*u*u*(1-u);}}return x;};}
+function humanize(out,total){
+  if(!humOn()||!out.length)return {ev:out,ped:[]};
+  const msb=ms=>ms/1000/spb(),M=meter(),st=progStarts(),P=totalBeats();
+  const mel=out.filter(e=>e.roll&&!e.drum);
+  const ph=humPhrases(mel.length?mel:out.filter(e=>!e.drum&&!e.bass),total,drumOn());
+  const W=humWarp(ph,HUM.rub);
+  const posIn=t=>{for(const [a,b] of ph)if(t>=a-1e-6&&t<b)return (t-a)/(b-a);return .5;};
+  /* lev\u00E9es de p\u00E9dale : chaque accord de la progression, puis chaque mesure au-del\u00E0 */
+  const lifts=[...st];for(let b=Math.ceil((P||0)/M-1e-9)*M;b<total;b+=M)if(!lifts.includes(b))lifts.push(b);lifts.push(total);lifts.sort((a,b)=>a-b);
+  const nextLift=t=>{for(const l of lifts)if(l>t+.05)return l;return total;};
+  const res=[],ped=[];const pedOn={};
+  /* groupes de notes attaqu\u00E9es ensemble, par piste (accompagnement = 'a') */
+  const groups={};out.forEach(e=>{if(e.drum){res.push(e);return;}const k=(e.roll?'r'+e.tr:'a')+':'+Math.round(e.t*48);(groups[k]||(groups[k]=[])).push(e);});
+  Object.values(groups).forEach(g=>{g.sort((a,b)=>a.m-b.m);const n=g.length,acc=!g[0].roll,a=acc?.7:1;
+    const hasOther=!acc&&out.some(o=>!o.drum&&o!==g[0]&&(!o.roll||o.tr!==g[0].tr)&&Math.abs(o.t-g[0].t)<.02);
+    g.forEach((e,i)=>{const t0=e.t,r=hrnd(t0,e.m,acc?99:e.tr);
+      let dt=hgau(t0,e.m,(acc?99:e.tr)+7)*msb(HUM.jit*a);
+      if(n>=3||acc)dt+=(e.bass?0:(i/(Math.max(1,n-1)))*msb(HUM.spr*a*(.8+.4*r)));   /* \u00E9gren\u00E9 : basse d'abord */
+      else if(i===n-1&&(n===2||hasOther))dt-=msb(HUM.lead*(.7+.6*r));               /* m\u00E9lodie en avance */
+      const u=posIn(t0);let vf=1+HUM.dyn*a*(Math.sin(Math.PI*Math.pow(u,1.71))-.5);
+      if(Math.abs(t0/M-Math.round(t0/M))<1e-6)vf*=1.06;
+      if(!acc&&i===n-1&&n>1)vf*=1.12;else if(!acc&&n>2)vf*=.9;
+      vf*=1+hgau(t0,e.m,(acc?99:e.tr)+13)*HUM.vj*a;vf=Math.max(.45,Math.min(1.6,vf));
+      let end=t0+e.d;
+      if(!acc){const nx=out.find(o=>o.roll&&o.tr===e.tr&&o.t>end-.02&&o.t<end+.08);if(nx)end+=msb(HUM.leg);else end-=e.d*.06*r;}
+      const ks=Math.max(0,t0+dt),ke=Math.max(ks+.02,end+dt);let se=ke;
+      /* p\u00E9dale de sustain (piano) : la note tient jusqu'\u00E0 la prochaine lev\u00E9e, sauf si la m\u00EAme touche est rejou\u00E9e avant */
+      if(PED_INST.has(e.inst)&&e.d<8){const lf=nextLift(t0);if(lf>ke&&lf-t0<=8){const re=out.find(o=>o!==e&&o.m===e.m&&o.inst===e.inst&&o.t>t0+.01&&o.t<lf);se=Math.max(ke,re?re.t:lf+msb(30));if(!acc&&n<3)se=Math.min(se,Math.max(ke,ke+.75));}
+        const key=(e.roll?'r'+e.tr:(e.bass?'b':'a'));(pedOn[key]||(pedOn[key]=new Set())).add(nextLift(t0));}
+      const t=W(ks),d=Math.max(.02,W(se)-t);
+      res.push({...e,t,d,kd:Math.max(.02,W(ke)-t),v:e.v*vf,hum:true});});});
+  /* p\u00E9dale : enfonc\u00E9e juste apr\u00E8s chaque lev\u00E9e, relev\u00E9e \u00E0 la suivante (export MIDI, CC64) */
+  Object.entries(pedOn).forEach(([key,set])=>set.forEach(lf=>{const i=lifts.indexOf(lf),from=i>0?lifts[i-1]:0;
+    ped.push({key,tr:key[0]==='r'?+key.slice(1):null,bass:key==='b',t:W(from)+msb(60),e:W(lf)-msb(10)});}));
+  return {ev:res,ped};}
 function buildEvents(o){
   const ev=[],starts=[];let t=0,prev=null;const inst=S.inst;
   const bInst=bassInstOf();
@@ -2329,7 +2384,8 @@ function buildEvents(o){
   if(S.listen!=='roll')for(let k=0;k<reps;k++)ev.forEach(e=>out.push({...e,t:e.t+k*P}));
   if(S.listen!=='prog')S.roll.forEach(n=>{const tr=trOf(n);if(S.tracks[tr]&&S.tracks[tr].mute)return;if(n.s<total-1e-6)out.push({t:n.s,d:Math.min(n.d,total-n.s),m:n.m,v:(S.tracks[tr].vol??1)*(isDrumTr(tr)?DRUM_VEL[n.v||2]:.36*VEL_F[n.v||2]),inst:trackInst(tr),roll:true,tr,drum:isDrumTr(tr)});});
   if(o&&o.drums&&drumOn())out.push(...drumEvents(total));
-  return {ev:out,total,starts,P,reps};
+  const H=humanize(out,total);
+  return {ev:H.ev,total,starts,P,reps,ped:H.ped};
 }
 
 /* ---------- Rythmes de batterie : groove (g) et break (f) ; une ligne par instrument, 4 pas par temps
@@ -4092,6 +4148,8 @@ function buildSongMidi(sg,split){const t0=[midiText(0,3,projectName()||'Morceau'
     b.tracks.forEach((t,i)=>{T('r'+i,t.name||('Piste '+(i+1)),rch(i)).a.push(midiProg(tk,rch(i),GM[t.inst]??0));});});
   const TTp=()=>{const t=T('tp','Timbales',15);if(!t.a.length)t.a.push(midiProg(0,15,47));return t;};   /* timbales des rythmes : piste m\u00E9lodique (GM 48 Timpani), notes r\u00E9elles */
   sg.ev.forEach(e=>{const tr=e.timp?TTp():e.inst==='orch'?TOr():e.drum?T('dr','Batterie',9):e.roll?T('r'+e.tr,'Piste '+(e.tr+1),rch(e.tr)):e.bass?T('bs','Basse',1):T('ch','Accords',0);midiNote(tr.a,tr.ch,e.m,e.tb,e.db,e.v);});
+  /* p\u00E9dale de sustain du style Piano rubato (CC64) */
+  (sg.ped||[]).forEach(p=>{const tr=p.tr!=null?T('r'+p.tr,'Piste '+(p.tr+1),rch(p.tr)):p.bass?T('bs','Basse',1):T('ch','Accords',0);const on=Math.round(p.tb*PPQ),off=Math.max(on+1,Math.round(p.eb*PPQ));tr.a.push({tk:on,o:1,b:[0xB0|tr.ch,64,127]},{tk:off,o:0,b:[0xB0|tr.ch,64,0]});});
   const used=Object.values(tracks).filter(t=>t.a.some(x=>(x.b[0]&0xF0)===0x90));
   /* un fichier par piste : chacun garde la piste des tempos, mesures et marqueurs */
   if(split)return used.map(t=>({name:t.name,data:midiPack([trk(t0.slice()),trk([midiText(0,3,t.name),...t.a])])}));
@@ -4401,14 +4459,14 @@ function editSection(sid,bi){if(sid===S.curSection){if(bi!=null)S.curBlock=bi;re
   if(playing&&!songPlay)stop();if(popOpen)closePop();syncCur();S.curSection=sid;loadSection(secOf(sid));if(bi!=null)S.curBlock=bi;else S.curBlock=Math.max(0,S.arrangement.indexOf(sid));
   applyRollH();renderAll();save();setStatus(`Section \u00AB ${secOf(sid).name} \u00BB en \u00E9dition`);}
 /* toutes les occurrences, en secondes (le tempo change d'une section \u00E0 l'autre) et en temps cumul\u00E9s */
-function buildSong(nm,arr){ensureSections();const keep=Object.fromEntries(SECTION_KEYS.map(k=>[k,S[k]]));const keepLoop=S.loop;const ev=[],blocks=[];let t=0,tb=0;
+function buildSong(nm,arr){ensureSections();const keep=Object.fromEntries(SECTION_KEYS.map(k=>[k,S[k]]));const keepLoop=S.loop;const ev=[],blocks=[],ped=[];let t=0,tb=0;
   try{S.loop=false;
     (arr||S.arrangement).forEach((sid,bi)=>{const sec=secOf(sid);if(!sec)return;const data=sid===S.curSection?keep:sec.data;if(!data)return;Object.assign(S,DRUM_DEF,data);if(S.tempoLock)S.tempo=keep.tempo;if(S.meterLock)S.meter=keep.meter;
       const r=buildEvents({drums:true});const len=r.total||0;const sp=60/(S.tempo||100);
       blocks.push({bi,sid,t0:t,tb0:tb,sp,len,starts:r.starts,P:r.P,n:S.prog.length,tempo:S.tempo,meter:meter(),key:(keyFlats()?NF:NS)[mod(S.key)],mode:MSHORT[S.mode],inst:S.inst,bass:bassInstOf(),tracks:S.tracks,prog:S.prog,name:sec.name,...(nm?{names:S.prog.map(c=>c.rest?'':chordName(c)),flats:keyFlats()}:{})});
-      if(!len)return;r.ev.forEach(e=>ev.push({...e,t:t+e.t*sp,d:e.d*sp,tb:tb+e.t,db:e.d,bi}));t+=len*sp;tb+=len;});}
+      if(!len)return;r.ev.forEach(e=>ev.push({...e,t:t+e.t*sp,d:e.d*sp,tb:tb+e.t,db:e.d,bi}));(r.ped||[]).forEach(p=>ped.push({...p,tb:tb+p.t,eb:tb+Math.min(p.e,len),bi}));t+=len*sp;tb+=len;});}
   finally{Object.assign(S,keep);S.loop=keepLoop;}
-  return {ev,total:t,blocks,beats:tb};}
+  return {ev,total:t,blocks,beats:tb,ped};}
 let lastSong=null;
 const evSrc=()=>{if(songPlay){const r=buildSong();lastSong=r;return {ev:r.ev,total:r.total,starts:[],P:0};}return buildEvents({drums:true});};
 const curSp=()=>songPlay?1:spb();
